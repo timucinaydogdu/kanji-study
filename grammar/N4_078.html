@@ -172,16 +172,11 @@ body{font-family:'Inter',sans-serif;background:var(--bg3);min-height:100vh;paddi
 <div class="test-body" id="rv" style="display:none"></div></div>
 </div>
 <script>var POOL=[
-{tp:"fill",lb:"Boしluğu Doldur",lc:"lr",q:"せんせいはもう ___ になりましたか。(帰る尊敬)\n💡 帰る→おかえりになる\n🇹🇷 Hoca çoktan döndü mü?",ans:"おかえり",opts:["おかえり", "ごかえり", "かえり", "おかえり"],exp:"お+かえり+になる"},
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"しゃちょうはこのほんを ___ になりましたか。(読む尊敬)\n💡 読む→およみになる\n🇹🇷 Müdür bu kitabı okudu mu?",ans:"およみ",opts:["およみ", "ごよみ", "よみ", "およみ"],exp:"お+よみ+になる"},
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"いつごろ ___ になりますか。(来る→おこしになる)\n💡 こし=来る尊敬\n🇹🇷 Ne zaman teşrif edeceksiniz?",ans:"おこし",opts:["おこし", "ごこし", "こし", "おこし"],exp:"お+こし+になる"},
 {tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「せんせいはおすみになっているところはどちらですか。」\n💡 おすみになる=住む尊敬語",ans:"Hoca nerede oturuyor?",opts:["Hoca nerede oturuyor?", "先生はどこに行った?", "先生が住んでいた。", "なぜ?"],exp:"おすみになる=住む尊敬"},
 {tp:"kip",lb:"お〜になる vs いらっしゃる",lc:"lm",q:"どちらがより一般的な尊敬語？",ans:"いらっしゃる(より広く)",opts:["いらっしゃる(より広く)", "お〜になる", "同じ", "なさる"],exp:"いらっしゃる=より一般的"},
 {tp:"check",lb:"Doğru cümle hangisi?",lc:"lr",q:"\"先生は何をお読みになっていますか\" — 正しい？",ans:"はい、お+読み+になる",opts:["はい、お+読み+になる", "いいえ、お読みされています", "いいえ、読まれています", "いいえ、ご読みになる"],exp:"お+読み+になる"},
 {tp:"trans",lb:"Türkçeyi Çevir",lc:"lc",q:"\"部長はもうお帰りになりましたか.\"\n💡 ぶちょう=bölüm müdürü",ans:"ぶちょうはもうおかえりになりましたか。",opts:["ぶちょうはもうおかえりになりましたか。", "ぶちょうはもうかえりましたか。", "ぶちょうはもうかえられましたか。", "ぶちょうはもうごかえりになりましたか。"],exp:"お+かえり+になる"},
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"しゃちょうはなに ___ になりますか。(食べる尊敬)\n💡 食べる→おたべになる\n🇹🇷 Müdür ne yiyecek? (saygılı)",ans:"おたべ",opts:["おたべ", "ごたべ", "たべ", "おたべ"],exp:"お+たべ+になる"},
 {tp:"rule",lb:"Kural",lc:"lm",q:"「お〜になる」の作り方は？",ans:"お + V-ます形語幹 + になる",opts:["お + V-ます形語幹 + になる", "ご + V-辞書形 + になる", "お + V-て形 + になる", "V-ます形 + になる"],exp:"お+V-ます形+になる"},
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"かいぎにはしゃちょうも ___ になる予定です。(出席する尊敬)\n💡 出席→ごしゅっせきになる(漢語はご)\n🇹🇷 Toplantıya müdür de katılacak (saygılı).",ans:"ごしゅっせき",opts:["ごしゅっせき", "おしゅっせき", "しゅっせき", "ごしゅっせき"],exp:"ご+漢語+になる"}
 ];
 function toggleCard(bodyId,toggleId){
   var b=document.getElementById(bodyId),t=document.getElementById(toggleId);
@@ -236,7 +231,7 @@ function showR(){
   document.getElementById('rv').innerHTML='<div class="result-wrap"><div class="result-emoji">'+emoji+'</div><div class="result-score">'+sc+' / '+tot+'</div><div class="result-label">'+lbl+' · %'+pct+'</div><div class="result-stats"><div class="rs-box"><div class="rs-val rs-ok">'+sc+'</div><div class="rs-lbl">Doğru</div></div><div class="rs-box"><div class="rs-val rs-ng">'+(tot-sc)+'</div><div class="rs-lbl">Yanlış</div></div><div class="rs-box"><div class="rs-val rs-tot">'+tot+'</div><div class="rs-lbl">Toplam</div></div></div><div class="type-summary">'+tsum+'</div><div class="result-btns"><button class="r-btn" onclick="restartTest()">Tekrar Dene</button><a class="r-btn outline" href="../index.html">← Anasayfa</a></div></div><div class="detail-section"><div class="detail-title">Soru Detayı</div>'+rep+'</div>';
 }
 function restartTest(){document.getElementById('tv').style.display='block';document.getElementById('rv').style.display='none';initTest();}
-(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
+(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok'); if(new Set(q.opts).size!==q.opts.length)errs.push('Q#'+(i+1)+': tekrar eden secenek');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
 initTest();
 
 </script></body></html>

@@ -199,8 +199,6 @@ var POOL=[
 {tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「でんき を けして ください。」\n💡 でんき=ışık/elektrik | けす=söndürmek",ans:"Işığı söndürün lütfen.",opts:["Işığı söndürün lütfen.", "Işığı açın lütfen.", "Işığa bakın lütfen.", "Işığı tamir edin."],exp:"けしてください = söndürün lütfen"},
 {tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「ここ で たばこ を すって も いい ですか？」\n💡 たばこ=sigara | すう=içmek (sigara)",ans:"Burada sigara içebilir miyim?",opts:["Burada sigara içebilir miyim?", "Burada sigara içmeyin.", "Sigara var mı?", "Sigara severim."],exp:"て+もいいですか = izin sorusu"},
 {tp:"kip",lb:"て形 kullanımı",lc:"lm",q:"「〜てください」ile「〜てもいいですか」farkı?",ans:"ください = rica | もいいですか = izin",opts:["ください = rica | もいいですか = izin", "Aynı anlam", "ください izin; もいい rica", "Her ikisi yasak"],exp:"てください=rica | てもいい=izin"},
-{tp:"kip",lb:"て形 yapımı",lc:"lm",q:"「のむ (içmek)」て形 hangisi?\n(のみます → 〜んで)",ans:"のんで",opts:["のんで", "のんで", "のんで", "のんて"],exp:"のむ → のんで (む→ん+で)"},
-{tp:"rule",lb:"Kural",lc:"lm",q:"「します」て形 hangisi?",ans:"して",opts:["して", "しって", "して", "します"],exp:"する → して (düzensiz)"},
 {tp:"rule",lb:"Kural",lc:"lm",q:"「きます」て形 hangisi?",ans:"きて",opts:["きて", "きって", "きいて", "きます"],exp:"くる → きて (düzensiz)"},
 {tp:"check",lb:"Doğru cümle hangisi?",lc:"lr",q:"\"Pencereyi açar mısınız lütfen?\" demek istiyorsun.\n💡 まど=pencere | あける=açmak",ans:"まど を あけて ください。",opts:["まど を あけて ください。", "まど を あけます ください。", "まど を あける ください。", "まど を あいて ください。"],exp:"て + ください = lütfen açın"},
 {tp:"check",lb:"Doğru cümle hangisi?",lc:"lr",q:"\"Oturabilir miyim?\" demek istiyorsun.\n💡 すわる=oturmak",ans:"すわって も いい ですか？",opts:["すわって も いい ですか？", "すわります も いい ですか？", "すわる も いい ですか？", "すわった も いい ですか？"],exp:"て + もいい = oturabilir miyim"},
@@ -208,7 +206,6 @@ var POOL=[
 {tp:"trans",lb:"Türkçeyi Çevir",lc:"lc",q:"\"Adınızı yazabilir misiniz?\" demek istiyorsun.\n💡 なまえ=isim | かく=yazmak",ans:"なまえ を かいて も いい ですか？",opts:["なまえ を かいて も いい ですか？", "なまえ を かきます も いい ですか？", "なまえ を かく も いい ですか？", "なまえ を かいた も いい ですか？"],exp:"て + もいいですか = izin"},
 {tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「たべてから ねます。」\n💡 たべる=yemek | ねる=uyumak",ans:"Yedikten sonra uyurum.",opts:["Yedikten sonra uyurum.", "Uyuduktan sonra yerim.", "Yiyerek uyurum.", "Yemeden uyurum."],exp:"てから = …yaptıktan sonra"},
 {tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"にほんご で かい___ ください。\n🇹🇷 Japonca ile yazın lütfen.\n💡 かく=yazmak",ans:"て",opts:["て", "ます", "た", "ない"],exp:"かく → かいて (く→いて)"},
-{tp:"kip",lb:"て形 yapımı",lc:"lm",q:"「いく (gitmek)」て形 hangisi?\n(special change: く→って)",ans:"いって",opts:["いって", "いって", "いいて", "いきて"],exp:"いく → いって (özel değişim)"},
 {tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「まどを あけて いただけます か。」\n💡 あける=açmak | いただけますか=…yapabilir misiniz? (çok kibar)",ans:"Pencereyi açabilir misiniz? (çok kibar)",opts:["Pencereyi açabilir misiniz? (çok kibar)", "Pencereyi kapatın.", "Pencereye bakın.", "Pencere açık mı?"],exp:"て+いただけますか = çok kibar rica"}
 ];
 
@@ -265,7 +262,7 @@ function showR(){
   document.getElementById('rv').innerHTML='<div class="result-wrap"><div class="result-emoji">'+emoji+'</div><div class="result-score">'+sc+' / '+tot+'</div><div class="result-label">'+lbl+' · %'+pct+'</div><div class="result-stats"><div class="rs-box"><div class="rs-val rs-ok">'+sc+'</div><div class="rs-lbl">Doğru</div></div><div class="rs-box"><div class="rs-val rs-ng">'+(tot-sc)+'</div><div class="rs-lbl">Yanlış</div></div><div class="rs-box"><div class="rs-val rs-tot">'+tot+'</div><div class="rs-lbl">Toplam</div></div></div><div class="type-summary">'+tsum+'</div><div class="result-btns"><button class="r-btn" onclick="restartTest()">Tekrar Dene</button><a class="r-btn outline" href="../index.html">← Anasayfa</a></div></div><div class="detail-section"><div class="detail-title">Soru Detayı</div>'+rep+'</div>';
 }
 function restartTest(){document.getElementById('tv').style.display='block';document.getElementById('rv').style.display='none';initTest();}
-(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
+(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok'); if(new Set(q.opts).size!==q.opts.length)errs.push('Q#'+(i+1)+': tekrar eden secenek');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
 initTest();
 
 </script>

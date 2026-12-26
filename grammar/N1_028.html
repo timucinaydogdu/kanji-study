@@ -173,9 +173,8 @@ body{font-family:'Inter',sans-serif;background:var(--bg3);min-height:100vh;paddi
 <script>var POOL=[
 {"tp":"fill","lb":"Boşluğu Doldur","lc":"lr","q":"まんいちのばあいにそなえて、ほけんにはいる。\n🇹🇷 Her ihtimale karşı hazırlık olarak, sigo","ans":"万一","opts":["万一", "もしも", "もしかして", "かりに"],"exp":""},
 {"tp":"fill","lb":"Boşluğu Doldur","lc":"lr","q":"まんいちのばあいにそなえて、ほけんにはいる。\n🇹🇷 もう一度: her ihtimale karşı; olur da","ans":"万一","opts":["万一", "もしも", "もしかして", "かりに"],"exp":""},
-{"tp":"mean","lb":"Boşluğu Doldur","lc":"lr","q":"「まんいちのばあいにそなえて、ほけんにはいる。」\n💡 万一\n🇹🇷 ne demek?","ans":"Her ihtimale karşı hazırlık olarak, sigortaya","opts":["Her ihtimale karşı hazırlık olarak, sigortaya", "違う意味。", "わからない。", "なぜ?"],"exp":""},
+{"tp":"mean","lb":"Boşluğu Doldur","lc":"lr","q":"「まんいちのばあいにそなえて、ほけんにはいる。」\n💡 万一\n🇹🇷 ne demek?","ans":"Her ihtimale karşı hazırlık olarak, sigortaya giriyor.","opts":["Her ihtimale karşı hazırlık olarak, sigortaya giriyor.", "違う意味。", "わからない。", "なぜ?"],"exp":""},
 {"tp":"kip","lb":"Boşluğu Doldur","lc":"lr","q":"「万一」の特徴は？","ans":"İhtimal表現","opts":["İhtimal表現", "もしもの意味", "どちらでも", "文脈による"],"exp":""},
-{"tp":"trans","lb":"Boşluğu Doldur","lc":"lr","q":"Her ihtimale karşı hazırlık olarak,. 🇹🇷 Türkçeyi Çevir","ans":"まんいちのばあいにそなえて、ほけんにはいる。","opts":["まんいちのばあいにそなえて、ほけんにはいる。", "まんいちのばあいにそなえて、ほけんにはいる。", "まんいちのばあいにそなえて、ほけんにはいる。", "まんいちのばあいにそなえて、ほけんにはいる。"],"exp":""},
 {"tp":"fill","lb":"Boşluğu Doldur","lc":"lr","q":"まんいちのばあいにそなえて、ほけんにはいる。\n🇹🇷 İhtimal","ans":"万一","opts":["万一", "もしも", "もしかして", "かりに"],"exp":""},
 {"tp":"fill","lb":"Boşluğu Doldur","lc":"lr","q":"まんいちのばあいにそなえて、ほけんにはいる。\n🇹🇷 her ihtimale karşı・olur da","ans":"万一","opts":["万一", "もしも", "もしかして", "かりに"],"exp":""},
 {"tp":"rule","lb":"Boşluğu Doldur","lc":"lr","q":"「万一」はどんな表現？","ans":"İhtimal表現","opts":["İhtimal表現", "逆接のみ", "強調のみ", "疑問のみ"],"exp":""},
@@ -235,7 +234,7 @@ function showR(){
   document.getElementById('rv').innerHTML='<div class="result-wrap"><div class="result-emoji">'+emoji+'</div><div class="result-score">'+sc+' / '+tot+'</div><div class="result-label">'+lbl+' · %'+pct+'</div><div class="result-stats"><div class="rs-box"><div class="rs-val rs-ok">'+sc+'</div><div class="rs-lbl">Doğru</div></div><div class="rs-box"><div class="rs-val rs-ng">'+(tot-sc)+'</div><div class="rs-lbl">Yanlış</div></div><div class="rs-box"><div class="rs-val rs-tot">'+tot+'</div><div class="rs-lbl">Toplam</div></div></div><div class="type-summary">'+tsum+'</div><div class="result-btns"><button class="r-btn" onclick="restartTest()">Tekrar Dene</button><a class="r-btn outline" href="../index.html">← Anasayfa</a></div></div><div class="detail-section"><div class="detail-title">Soru Detayı</div>'+rep+'</div>';
 }
 function restartTest(){document.getElementById('tv').style.display='block';document.getElementById('rv').style.display='none';initTest();}
-(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
+(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok'); if(new Set(q.opts).size!==q.opts.length)errs.push('Q#'+(i+1)+': tekrar eden secenek');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
 initTest();
 
 </script></body></html>

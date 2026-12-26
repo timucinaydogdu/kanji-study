@@ -172,13 +172,11 @@ body{font-family:'Inter',sans-serif;background:var(--bg3);min-height:100vh;paddi
 <div class="test-body" id="rv" style="display:none"></div></div>
 </div>
 <script>var POOL=[
-{tp:"fill",lb:"Boしluğu Doldur",lc:"lr",q:"こども ___ わかることだ。\n💡 ①bile\n🇹🇷 Çocuk bile bilir.",ans:"でも",opts:["でも", "でも", "でも", "でも"],exp:"でも①=bile"},
 {tp:"fill",lb:"Boしluğu Doldur",lc:"lr",q:"コーヒー ___ いかがですか。\n💡 ②例示・提案\n🇹🇷 Kahve falan nasıl?",ans:"でも",opts:["でも", "とか", "など", "かも"],exp:"でも②=例示提案"},
 {tp:"fill",lb:"Boしluğu Doldur",lc:"lr",q:"なにかかんたんなもの ___ たべましょう。\n💡 ②軽い提案\n🇹🇷 Falan bir şey yiyelim.",ans:"でも",opts:["でも", "とか", "など", "かも"],exp:"でも②"},
 {tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「だれでもまちがえることがある。」\n💡 だれでも=herkes bile",ans:"Herkes bile hata yapabilir.",opts:["Herkes bile hata yapabilir.", "だれも間違えない。", "間違えた。", "なぜ?"],exp:"でも①=bile"},
 {tp:"kip",lb:"でも①bile vs でも②例示",lc:"lm",q:"「散歩でもしよう」はどちら？",ans:"②例示・軽い提案",opts:["②例示・軽い提案", "①bile", "N5のでも(but)", "全部同じ"],exp:"でも②=例示"},
 {tp:"check",lb:"Doğru cummle hangisi?",lc:"lr",q:"\"お茶でもいかがですか\" — でも の意味は？",ans:"例示・軽い提案",opts:["例示・軽い提案", "Çay bile", "Çay ama", "Çay について"],exp:"でも②=例示提案"},
-{tp:"trans",lb:"Türkçeyi Çevir",lc:"lc",q:"\"子供でも知っている.\"\n💡 しっている=bilmek",ans:"こどもでもしっている。",opts:["こどもでもしっている。", "こどもはしっている。", "こどもでさえしっている。", "こどもはしっている。"],exp:"でも①=bile"},
 {tp:"fill",lb:"Boしluğu Doldur",lc:"lr",q:"つかれたね。やすみ ___ とろうか。\n💡 ②軽い提案:少し休もう\n🇹🇷 Yoruldun. Biraz dinlensek mi?",ans:"でも",opts:["でも", "とか", "など", "かも"],exp:"でも②=提案"},
 {tp:"rule",lb:"Kural",lc:"lm",q:"「でも②(例示)」はどんな場面で使う？",ans:"カジュアルな提案",opts:["カジュアルな提案", "格式ある場面", "論文", "命令"],exp:"でも②=カジュアル提案"},
 {tp:"fill",lb:"Boしluğu Doldur",lc:"lr",q:"なん ___ できる。じんせいはながい。\n💡 ①何でも=ne bile\n🇹🇷 Ne bile yapılabilir. Hayat uzun.",ans:"でも",opts:["でも", "とか", "など", "かも"],exp:"でも①=bile"}
@@ -236,7 +234,7 @@ function showR(){
   document.getElementById('rv').innerHTML='<div class="result-wrap"><div class="result-emoji">'+emoji+'</div><div class="result-score">'+sc+' / '+tot+'</div><div class="result-label">'+lbl+' · %'+pct+'</div><div class="result-stats"><div class="rs-box"><div class="rs-val rs-ok">'+sc+'</div><div class="rs-lbl">Doğru</div></div><div class="rs-box"><div class="rs-val rs-ng">'+(tot-sc)+'</div><div class="rs-lbl">Yanlış</div></div><div class="rs-box"><div class="rs-val rs-tot">'+tot+'</div><div class="rs-lbl">Toplam</div></div></div><div class="type-summary">'+tsum+'</div><div class="result-btns"><button class="r-btn" onclick="restartTest()">Tekrar Dene</button><a class="r-btn outline" href="../index.html">← Anasayfa</a></div></div><div class="detail-section"><div class="detail-title">Soru Detayı</div>'+rep+'</div>';
 }
 function restartTest(){document.getElementById('tv').style.display='block';document.getElementById('rv').style.display='none';initTest();}
-(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
+(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok'); if(new Set(q.opts).size!==q.opts.length)errs.push('Q#'+(i+1)+': tekrar eden secenek');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
 initTest();
 
 </script></body></html>

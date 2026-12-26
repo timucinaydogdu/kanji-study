@@ -154,7 +154,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg3);min-height:100vh;paddi
 .d-badge.ok{background:var(--t50);color:var(--t800)}
 .d-badge.ng{background:var(--r50);color:var(--r600)}
 </style></head><body><div class="app">
-<div class="top-nav"><a class="back-btn" href="../index.html?tab=grammar">← Ana Sayfa</a><div class="page-nav"><a class="nav-arrow" href="N1_199.html">← Önceki</a><a class="nav-arrow" href="N1_201.html">Sonraki →</a></div></div>
+<div class="top-nav"><a class="back-btn" href="../index.html?tab=grammar">← Ana Sayfa</a><div class="page-nav"><a class="nav-arrow" href="N1_199.html">← Önceki</a></div></div>
 <div class="hero" style="background:linear-gradient(135deg,#6B2000,#A84010)">
 <div class="hero-badge">N1 · 200 · Tahmin</div>
 <div class="hero-jp">〜こととなろう</div><div class="hero-romaji">koto ni narou</div>
@@ -173,14 +173,14 @@ body{font-family:'Inter',sans-serif;background:var(--bg3);min-height:100vh;paddi
 <script>var POOL=[
 {"tp":"fill","lb":"Boşluğu Doldur","lc":"lr","q":"このかいかくはらいねんにはじまる___。\n🇹🇷 Bu reform gelecek yıl başlaması durumund","ans":"こととなろう","opts":["こととなろう", "ことになろう", "だろう", "ことになる"],"exp":""},
 {"tp":"fill","lb":"Boşluğu Doldur","lc":"lr","q":"このかいかくはらいねんにはじまる___。\n🇹🇷 もう一度: …olmak durumunda; büyük ihtima","ans":"こととなろう","opts":["こととなろう", "ことになろう", "だろう", "ことになる"],"exp":""},
-{"tp":"mean","lb":"Boşluğu Doldur","lc":"lr","q":"「このかいかくはらいねんにはじまることとなろう。」\n💡 〜こととなろう\n🇹🇷 ne demek?","ans":"Bu reform gelecek yıl başlaması durumunda ola","opts":["Bu reform gelecek yıl başlaması durumunda ola", "違う意味。", "わからない。", "なぜ?"],"exp":""},
+{"tp":"mean","lb":"Boşluğu Doldur","lc":"lr","q":"「このかいかくはらいねんにはじまることとなろう。」\n💡 〜こととなろう\n🇹🇷 ne demek?","ans":"Bu reform gelecek yıl başlaması durumunda olacak.","opts":["Bu reform gelecek yıl başlaması durumunda olacak.", "違う意味。", "わからない。", "なぜ?"],"exp":""},
 {"tp":"kip","lb":"Boşluğu Doldur","lc":"lr","q":"「〜こととなろう」の特徴は？","ans":"Tahmin表現","opts":["Tahmin表現", "ことになろうの意味", "どちらでも", "文脈による"],"exp":""},
 {"tp":"trans","lb":"Boşluğu Doldur","lc":"lr","q":"Bu reform gelecek yıl başlaması dur. 🇹🇷 Türkçeyi Çevir","ans":"このかいかくはらいねんにはじまることとなろう。","opts":["このかいかくはらいねんにはじまることとなろう。", "このかいかくはらいねんにはじまることになろう。", "このかいかくはらいねんにはじまるだろう。", "このかいかくはらいねんにはじまることになる。"],"exp":""},
 {"tp":"fill","lb":"Boşluğu Doldur","lc":"lr","q":"このかいかくはらいねんにはじまる___。\n🇹🇷 Tahmin","ans":"こととなろう","opts":["こととなろう", "ことになろう", "だろう", "ことになる"],"exp":""},
 {"tp":"fill","lb":"Boşluğu Doldur","lc":"lr","q":"このかいかくはらいねんにはじまる___。\n🇹🇷 …olmak durumunda・büyük ihtimalle","ans":"こととなろう","opts":["こととなろう", "ことになろう", "だろう", "ことになる"],"exp":""},
 {"tp":"rule","lb":"Boşluğu Doldur","lc":"lr","q":"「〜こととなろう」はどんな表現？","ans":"Tahmin表現","opts":["Tahmin表現", "逆接のみ", "強調のみ", "疑問のみ"],"exp":""},
 {"tp":"fill","lb":"Boşluğu Doldur","lc":"lr","q":"このかいかくはらいねんにはじまる___。\n🇹🇷 Bu reform gelecek yıl başlamas","ans":"こととなろう","opts":["こととなろう", "ことになろう", "だろう", "ことになる"],"exp":""},
-{"tp":"mean","lb":"Boşluğu Doldur","lc":"lr","q":"「〜こととなろう」の意味→ どれ？","ans":"Bu reform gelecek yıl başlaması dur","opts":["Bu reform gelecek yıl başlaması dur", "逆の意味", "違う表現", "わからない"],"exp":""}
+{"tp":"mean","lb":"Boşluğu Doldur","lc":"lr","q":"「〜こととなろう」の意味→ どれ？","ans":"Bu reform gelecek yıl başlaması durumunda olacak.","opts":["Bu reform gelecek yıl başlaması durumunda olacak.", "逆の意味", "違う表現", "わからない"],"exp":""}
 ];
 function toggleCard(bodyId,toggleId){
   var b=document.getElementById(bodyId),t=document.getElementById(toggleId);
@@ -235,7 +235,7 @@ function showR(){
   document.getElementById('rv').innerHTML='<div class="result-wrap"><div class="result-emoji">'+emoji+'</div><div class="result-score">'+sc+' / '+tot+'</div><div class="result-label">'+lbl+' · %'+pct+'</div><div class="result-stats"><div class="rs-box"><div class="rs-val rs-ok">'+sc+'</div><div class="rs-lbl">Doğru</div></div><div class="rs-box"><div class="rs-val rs-ng">'+(tot-sc)+'</div><div class="rs-lbl">Yanlış</div></div><div class="rs-box"><div class="rs-val rs-tot">'+tot+'</div><div class="rs-lbl">Toplam</div></div></div><div class="type-summary">'+tsum+'</div><div class="result-btns"><button class="r-btn" onclick="restartTest()">Tekrar Dene</button><a class="r-btn outline" href="../index.html">← Anasayfa</a></div></div><div class="detail-section"><div class="detail-title">Soru Detayı</div>'+rep+'</div>';
 }
 function restartTest(){document.getElementById('tv').style.display='block';document.getElementById('rv').style.display='none';initTest();}
-(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
+(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok'); if(new Set(q.opts).size!==q.opts.length)errs.push('Q#'+(i+1)+': tekrar eden secenek');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
 initTest();
 
 </script></body></html>

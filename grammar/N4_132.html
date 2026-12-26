@@ -155,7 +155,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg3);min-height:100vh;paddi
 .d-badge.ng{background:var(--r50);color:var(--r600)}
 </style></head>
 <body><div class="app">
-<div class="top-nav"><a class="back-btn" href="../index.html?tab=grammar">← Ana Sayfa</a><div class="page-nav"><a class="nav-arrow" href="N4_131.html">← Önceki</a><a class="nav-arrow" href="N4_133.html">Sonraki →</a></div></div>
+<div class="top-nav"><a class="back-btn" href="../index.html?tab=grammar">← Ana Sayfa</a><div class="page-nav"><a class="nav-arrow" href="N4_131.html">← Önceki</a></div></div>
 <div class="hero" style="background:linear-gradient(135deg,#185FA5,#2E6BA8)">
 <div class="hero-badge">N4 · 132 · Referans</div>
 <div class="hero-jp">〜において</div><div class="hero-romaji">ni oite</div>
@@ -236,7 +236,7 @@ function showR(){
   document.getElementById('rv').innerHTML='<div class="result-wrap"><div class="result-emoji">'+emoji+'</div><div class="result-score">'+sc+' / '+tot+'</div><div class="result-label">'+lbl+' · %'+pct+'</div><div class="result-stats"><div class="rs-box"><div class="rs-val rs-ok">'+sc+'</div><div class="rs-lbl">Doğru</div></div><div class="rs-box"><div class="rs-val rs-ng">'+(tot-sc)+'</div><div class="rs-lbl">Yanlış</div></div><div class="rs-box"><div class="rs-val rs-tot">'+tot+'</div><div class="rs-lbl">Toplam</div></div></div><div class="type-summary">'+tsum+'</div><div class="result-btns"><button class="r-btn" onclick="restartTest()">Tekrar Dene</button><a class="r-btn outline" href="../index.html">← Anasayfa</a></div></div><div class="detail-section"><div class="detail-title">Soru Detayı</div>'+rep+'</div>';
 }
 function restartTest(){document.getElementById('tv').style.display='block';document.getElementById('rv').style.display='none';initTest();}
-(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
+(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok'); if(new Set(q.opts).size!==q.opts.length)errs.push('Q#'+(i+1)+': tekrar eden secenek');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
 initTest();
 
 </script></body></html>

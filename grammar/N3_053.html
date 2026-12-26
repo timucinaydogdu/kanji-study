@@ -177,7 +177,6 @@ body{font-family:'Inter',sans-serif;background:var(--bg3);min-height:100vh;paddi
 {tp:"fill",lb:"Boしluğu Doldur",lc:"lr",q:"しあわせ ___ なにか、ひとそれぞれだ。\n💡 幸せの定義\n🇹🇷 Mutluluk nedir, her kişi farklı.",ans:"とは",opts:["とは", "といえば", "というと", "のとは"],exp:"とは"},
 {tp:"fill",lb:"Boしluğu Doldur",lc:"lr",q:"かぞく ___ たがいにたすけあうものだ。\n💡 家族の定義\n🇹🇷 Aile demek, birbirini desteklemek.",ans:"とは",opts:["とは", "といえば", "というと", "のとは"],exp:"とは"},
 {tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「ゆうじょうとはなにか、ずっとかんがえてきた。」\n💡 ゆうじょう=dostluk",ans:"Dostluk nedir, hep düşündüm.",opts:["Dostluk nedir, hep düşündüm.", "友情がある。", "友情はない。", "なぜ?"],exp:"とは=定義の問い"},
-{tp:"kip",lb:"とは vs というのは",lc:"lm",q:"哲学的・概念的な定義はどちら？",ans:"とは",opts:["とは", "というのは", "というのは", "ということだ"],exp:"とは=概念的定義"},
 {tp:"trans",lb:"Türkçeyi Çevir",lc:"lc",q:"\"友情とは何か、ずっと考えてきた.\"\n💡 ゆうじょう=dostluk",ans:"ゆうじょうとはなにか、ずっとかんがえてきた。",opts:["ゆうじょうとはなにか、ずっとかんがえてきた。", "ゆうじょうというのはなにか、ずっとかんがえてきた。", "ゆうじょうということはなにか、ずっとかんがえてきた。", "ゆうじょうはなにか、ずっとかんがえてきた。"],exp:"とは=定義的問い"},
 {tp:"fill",lb:"Boしluğu Doldur",lc:"lr",q:"ほんとうのゆうじょう ___ なにか。\n💡 友情の定義\n🇹🇷 Gerçek dostluk nedir?",ans:"とは",opts:["とは", "といえば", "というと", "のとは"],exp:"とは"},
 {tp:"rule",lb:"Kural",lc:"lm",q:"「Aとは Bのことだ」はどういうパターン？",ans:"A=Bという定義",opts:["A=Bという定義", "A≠Bの否定", "A→Bの結果", "A+Bの追加"],exp:"とは=定義"},
@@ -237,7 +236,7 @@ function showR(){
   document.getElementById('rv').innerHTML='<div class="result-wrap"><div class="result-emoji">'+emoji+'</div><div class="result-score">'+sc+' / '+tot+'</div><div class="result-label">'+lbl+' · %'+pct+'</div><div class="result-stats"><div class="rs-box"><div class="rs-val rs-ok">'+sc+'</div><div class="rs-lbl">Doğru</div></div><div class="rs-box"><div class="rs-val rs-ng">'+(tot-sc)+'</div><div class="rs-lbl">Yanlış</div></div><div class="rs-box"><div class="rs-val rs-tot">'+tot+'</div><div class="rs-lbl">Toplam</div></div></div><div class="type-summary">'+tsum+'</div><div class="result-btns"><button class="r-btn" onclick="restartTest()">Tekrar Dene</button><a class="r-btn outline" href="../index.html">← Anasayfa</a></div></div><div class="detail-section"><div class="detail-title">Soru Detayı</div>'+rep+'</div>';
 }
 function restartTest(){document.getElementById('tv').style.display='block';document.getElementById('rv').style.display='none';initTest();}
-(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
+(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok'); if(new Set(q.opts).size!==q.opts.length)errs.push('Q#'+(i+1)+': tekrar eden secenek');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
 initTest();
 
 </script></body></html>

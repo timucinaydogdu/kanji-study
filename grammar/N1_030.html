@@ -180,7 +180,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg3);min-height:100vh;paddi
 {"tp":"fill","lb":"Boşluğu Doldur","lc":"lr","q":"けんこう___、せいしんのあんていもたいせつだ。\n🇹🇷 …bir yana・ayrıca","ans":"もさることながら","opts":["もさることながら", "はもとより", "はもちろん", "だけでなく"],"exp":""},
 {"tp":"rule","lb":"Boşluğu Doldur","lc":"lr","q":"「〜もさることながら」はどんな表現？","ans":"Kapsam表現","opts":["Kapsam表現", "逆接のみ", "強調のみ", "疑問のみ"],"exp":""},
 {"tp":"fill","lb":"Boşluğu Doldur","lc":"lr","q":"けんこう___、せいしんのあんていもたいせつだ。\n🇹🇷 Sağlık bir yana, ruh sağlığı d","ans":"もさることながら","opts":["もさることながら", "はもとより", "はもちろん", "だけでなく"],"exp":""},
-{"tp":"mean","lb":"Boşluğu Doldur","lc":"lr","q":"「〜もさることながら」の意味→ どれ？","ans":"Sağlık bir yana, ruh sağlığı da öne","opts":["Sağlık bir yana, ruh sağlığı da öne", "逆の意味", "違う表現", "わからない"],"exp":""}
+{"tp":"mean","lb":"Boşluğu Doldur","lc":"lr","q":"「〜もさることながら」の意味→ どれ？","ans":"Sağlık bir yana, ruh sağlığı da önemli.","opts":["Sağlık bir yana, ruh sağlığı da önemli.", "逆の意味", "違う表現", "わからない"],"exp":""}
 ];
 function toggleCard(bodyId,toggleId){
   var b=document.getElementById(bodyId),t=document.getElementById(toggleId);
@@ -235,7 +235,7 @@ function showR(){
   document.getElementById('rv').innerHTML='<div class="result-wrap"><div class="result-emoji">'+emoji+'</div><div class="result-score">'+sc+' / '+tot+'</div><div class="result-label">'+lbl+' · %'+pct+'</div><div class="result-stats"><div class="rs-box"><div class="rs-val rs-ok">'+sc+'</div><div class="rs-lbl">Doğru</div></div><div class="rs-box"><div class="rs-val rs-ng">'+(tot-sc)+'</div><div class="rs-lbl">Yanlış</div></div><div class="rs-box"><div class="rs-val rs-tot">'+tot+'</div><div class="rs-lbl">Toplam</div></div></div><div class="type-summary">'+tsum+'</div><div class="result-btns"><button class="r-btn" onclick="restartTest()">Tekrar Dene</button><a class="r-btn outline" href="../index.html">← Anasayfa</a></div></div><div class="detail-section"><div class="detail-title">Soru Detayı</div>'+rep+'</div>';
 }
 function restartTest(){document.getElementById('tv').style.display='block';document.getElementById('rv').style.display='none';initTest();}
-(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
+(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok'); if(new Set(q.opts).size!==q.opts.length)errs.push('Q#'+(i+1)+': tekrar eden secenek');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
 initTest();
 
 </script></body></html>

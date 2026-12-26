@@ -173,15 +173,11 @@ body{font-family:'Inter',sans-serif;background:var(--bg3);min-height:100vh;paddi
 </div>
 <script>var POOL=[
 {tp:"fill",lb:"Boしluğu Doldur",lc:"lr",q:"おかばんを ___ します。(持つ謙譲)\n💡 持つ→おもちする\n🇹🇷 Çantanızı taşıyacağım.",ans:"おもち",opts:["おもち", "ごもち", "おもたせ", "おもって"],exp:"お+V-ます形+する"},
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"のちほど ___ します。(連絡 漢語謙譲)\n💡 漢語: ご+名詞+する\n🇹🇷 Daha sonra iletişime geçeceğim.",ans:"ごれんらく",opts:["ごれんらく", "おれんらく", "れんらく", "ごれんらく"],exp:"ご+漢語+する"},
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"こちらに ___ します。(案内 漢語謙譲)\n💡 案内する→ごあんないする\n🇹🇷 Buraya yönlendireceğim.",ans:"ごあんない",opts:["ごあんない", "おあんない", "あんない", "ごあんない"],exp:"ご+漢語+する"},
 {tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「おまちしておりました。」\n💡 待つ→おまちする",ans:"Bekliyordum (謙譲).",opts:["Bekliyordum (謙譲).", "お待ちください。", "いつ来た?", "なぜ待つ?"],exp:"おまちする=待つ謙譲"},
 {tp:"kip",lb:"お〜する vs ご〜する",lc:"lm",q:"漢語に付けるのは？",ans:"ご〜する",opts:["ご〜する", "お〜する", "どちらでも", "どちらでもない"],exp:"漢語: ご〜する"},
 {tp:"check",lb:"Doğru cümle hangisi?",lc:"lr",q:"\"ご説明します\" — 正しい？(漢語)",ans:"はい、ご+漢語+する",opts:["はい、ご+漢語+する", "いいえ、おせつめいします", "いいえ、せつめいします が正しい", "いいえ、おごせつめいします"],exp:"ご+漢語+する"},
 {tp:"trans",lb:"Türkçeyi Çevir",lc:"lc",q:"\"後ほどご連絡いたします.\" (ビジネス)\n💡 のちほど=sonra",ans:"のちほどごれんらくいたします。",opts:["のちほどごれんらくいたします。", "のちほどれんらくします。", "のちほどおれんらくいたします。", "のちほどごれんらくします。"],exp:"ご+漢語+いたす"},
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"しょうしょう ___ いただけますか。(待つ謙譲)\n💡 少々お待ちする\n🇹🇷 Bir dakika bekleyebilir misiniz?",ans:"おまち",opts:["おまち", "ごまち", "まち", "おまち"],exp:"お+まち+いただく"},
 {tp:"rule",lb:"Kural",lc:"lm",q:"「お〜する」の和語の例は？",ans:"おもちする・おまちする・おつたえする",opts:["おもちする・おまちする・おつたえする", "ごれんらくする・ごあんないする", "どちらも漢語", "どちらも和語ではない"],exp:"お+和語動詞"},
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"資料を ___ しました。(送る→おおくりする)\n💡 送る→おおくりする\n🇹🇷 Materyali gönderdim (謙譲).",ans:"おおくり",opts:["おおくり", "ごおくり", "おくり", "おおくり"],exp:"お+おくり+する"}
 ];
 function toggleCard(bodyId,toggleId){
   var b=document.getElementById(bodyId),t=document.getElementById(toggleId);
@@ -236,7 +232,7 @@ function showR(){
   document.getElementById('rv').innerHTML='<div class="result-wrap"><div class="result-emoji">'+emoji+'</div><div class="result-score">'+sc+' / '+tot+'</div><div class="result-label">'+lbl+' · %'+pct+'</div><div class="result-stats"><div class="rs-box"><div class="rs-val rs-ok">'+sc+'</div><div class="rs-lbl">Doğru</div></div><div class="rs-box"><div class="rs-val rs-ng">'+(tot-sc)+'</div><div class="rs-lbl">Yanlış</div></div><div class="rs-box"><div class="rs-val rs-tot">'+tot+'</div><div class="rs-lbl">Toplam</div></div></div><div class="type-summary">'+tsum+'</div><div class="result-btns"><button class="r-btn" onclick="restartTest()">Tekrar Dene</button><a class="r-btn outline" href="../index.html">← Anasayfa</a></div></div><div class="detail-section"><div class="detail-title">Soru Detayı</div>'+rep+'</div>';
 }
 function restartTest(){document.getElementById('tv').style.display='block';document.getElementById('rv').style.display='none';initTest();}
-(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
+(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok'); if(new Set(q.opts).size!==q.opts.length)errs.push('Q#'+(i+1)+': tekrar eden secenek');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
 initTest();
 
 </script></body></html>

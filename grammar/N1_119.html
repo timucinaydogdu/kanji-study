@@ -175,7 +175,6 @@ body{font-family:'Inter',sans-serif;background:var(--bg3);min-height:100vh;paddi
 {"tp":"fill","lb":"Boşluğu Doldur","lc":"lr","q":"ほうりつにもとづくきそく。\n🇹🇷 もう一度: …e dayanan (sıfat formu, N1)","ans":"に基づく","opts":["に基づく", "にもとづいた", "による", "にしたがう"],"exp":""},
 {"tp":"mean","lb":"Boşluğu Doldur","lc":"lr","q":"「ほうりつにもとづくきそく。」\n💡 〜に基づく\n🇹🇷 ne demek?","ans":"Yasaya dayanan kural.","opts":["Yasaya dayanan kural.", "違う意味。", "わからない。", "なぜ?"],"exp":""},
 {"tp":"kip","lb":"Boşluğu Doldur","lc":"lr","q":"「〜に基づく」の特徴は？","ans":"Referans表現","opts":["Referans表現", "にもとづいたの意味", "どちらでも", "文脈による"],"exp":""},
-{"tp":"trans","lb":"Boşluğu Doldur","lc":"lr","q":"Yasaya dayanan kural.. 🇹🇷 Türkçeyi Çevir","ans":"ほうりつにもとづくきそく。","opts":["ほうりつにもとづくきそく。", "ほうりつにもとづくきそく。", "ほうりつにもとづくきそく。", "ほうりつにもとづくきそく。"],"exp":""},
 {"tp":"fill","lb":"Boşluğu Doldur","lc":"lr","q":"ほうりつにもとづくきそく。\n🇹🇷 Referans","ans":"に基づく","opts":["に基づく", "にもとづいた", "による", "にしたがう"],"exp":""},
 {"tp":"fill","lb":"Boşluğu Doldur","lc":"lr","q":"ほうりつにもとづくきそく。\n🇹🇷 …e dayanan(sıfat formu,N1)","ans":"に基づく","opts":["に基づく", "にもとづいた", "による", "にしたがう"],"exp":""},
 {"tp":"rule","lb":"Boşluğu Doldur","lc":"lr","q":"「〜に基づく」はどんな表現？","ans":"Referans表現","opts":["Referans表現", "逆接のみ", "強調のみ", "疑問のみ"],"exp":""},
@@ -235,7 +234,7 @@ function showR(){
   document.getElementById('rv').innerHTML='<div class="result-wrap"><div class="result-emoji">'+emoji+'</div><div class="result-score">'+sc+' / '+tot+'</div><div class="result-label">'+lbl+' · %'+pct+'</div><div class="result-stats"><div class="rs-box"><div class="rs-val rs-ok">'+sc+'</div><div class="rs-lbl">Doğru</div></div><div class="rs-box"><div class="rs-val rs-ng">'+(tot-sc)+'</div><div class="rs-lbl">Yanlış</div></div><div class="rs-box"><div class="rs-val rs-tot">'+tot+'</div><div class="rs-lbl">Toplam</div></div></div><div class="type-summary">'+tsum+'</div><div class="result-btns"><button class="r-btn" onclick="restartTest()">Tekrar Dene</button><a class="r-btn outline" href="../index.html">← Anasayfa</a></div></div><div class="detail-section"><div class="detail-title">Soru Detayı</div>'+rep+'</div>';
 }
 function restartTest(){document.getElementById('tv').style.display='block';document.getElementById('rv').style.display='none';initTest();}
-(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
+(function(){var errs=[];POOL.forEach(function(q,i){if(q.opts.indexOf(q.ans)===-1)errs.push('Q#'+(i+1)+': '+q.ans.substring(0,30)+' opts içinde yok'); if(new Set(q.opts).size!==q.opts.length)errs.push('Q#'+(i+1)+': tekrar eden secenek');});if(errs.length){console.error('POOL HATALARI:\n'+errs.join('\n'));var el=document.getElementById('tv');if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ '+errs.join('\n')+'</div>';}})();
 initTest();
 
 </script></body></html>
