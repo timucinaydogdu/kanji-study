@@ -205,7 +205,7 @@ var POOL=[
 {tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"この おみせ は やすい です ___ 。\n🇹🇷 Bu dükkan ucuz! (söylüyorum, bilmiyordun)\n💡 おみせ=dükkan | やすい=ucuz",ans:"よ",opts:["よ", "ね", "か", "の"],exp:"Bilgi aktarımı → よ"},
 {tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「そうですね。」",ans:"Öyle, haklısınız.",opts:["Öyle, haklısınız.", "Evet, söylüyorum.", "Değil mi?", "Neden öyle?"],exp:"そうですね = onaylama/düşünme"},
 {tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「きをつけてよ！」\n💡 きをつける=dikkat etmek",ans:"Dikkat et ya!",opts:["Dikkat et ya!", "Dikkatli misin?", "Neden dikkatli?", "Dikkat etti."],exp:"よ = uyarı/güçlü bilgi"},
-{tp:"kip",lb:"ね mı? よ mı?",lc:"lm",q:"Bir arkadaşınla aynı filmi izlediniz.\n\"Bu film eğlenceliydi!\" — paylaşıyorsun.\nこの えいが は たのしかった です ___ ！",ans:"ね",opts:["ね", "よ", "か", "な"],exp:"Paylaşma → ね"},
+{tp:"kip",lb:"ね mı? よ mı?",lc:"lm",q:"Bir arkadaşınla aynı filmi izlediniz.\n\"Bu film eğlenceliydi!\" — paylaşıyorsun.\nこの えいが は たのしかったです ___ ！",ans:"ね",opts:["ね", "よ", "か", "な"],exp:"Paylaşma → ね"},
 {tp:"kip",lb:"ね mı? よ mı?",lc:"lm",q:"Arkadaşın yanlış yola gidiyor.\n\"Bu yol değil!\" — bilgi veriyorsun, o bilmiyor.\nこの みち は ちがいます ___ ！",ans:"よ",opts:["よ", "ね", "か", "な"],exp:"Bilgi aktarımı → よ"},
 {tp:"rule",lb:"Kural",lc:"lm",q:"「ね」ile「よ」temel farkı:",ans:"ね = paylaşma/onay | よ = bilgi verme/uyarı",opts:["ね = paylaşma/onay | よ = bilgi verme/uyarı", "Aynı anlam", "ね bilgi; よ onay", "ね soru; よ cevap"],exp:"ね=paylaşma | よ=bilgi/uyarı"},
 {tp:"check",lb:"Doğru cümle hangisi?",lc:"lr",q:"\"Bu restoran lezzetli, değil mi?\" — paylaşıyorsun.\n💡 レストラン=restoran | おいしい=lezzetli",ans:"この レストラン は おいしい です ね。",opts:["この レストラン は おいしい です ね。", "この レストラン は おいしい です よ。", "この レストラン は おいしい です か。", "この レストラン は おいしい です よ ね。"],exp:"Paylaşma → ね"},

@@ -190,7 +190,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg3);min-height:100vh;paddi
 </div>
 <script>
 var POOL=[
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"あたらしい くるま が ___。\n🇹🇷 Yeni bir araba istiyorum. (kibar)\n💡 くるま=araba",ans:"ほしい です",opts:["ほしい です", "ほしくない です", "ほしかった です", "たい です"],exp:"Nesne arzusu → ほしいです"},
+{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"あたらしい くるま が ___。\n🇹🇷 Yeni bir araba istiyorum. (kibar)\n💡 くるま=araba",ans:"ほしい です",opts:["ほしい です", "ほしくない です", "ほしかったです", "たい です"],exp:"Nesne arzusu → ほしいです"},
 {tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"なに も ほし___ です。\n🇹🇷 Hiçbir şey istemiyorum.\n💡 なにも=hiçbir şey",ans:"くない",opts:["くない", "くなかった", "がっている", "い"],exp:"ほしい olumsuz: ほしくない"},
 {tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"こどものとき、いぬ が ほし___でした。\n🇹🇷 Çocukken köpek istemiştim.\n💡 いぬ=köpek",ans:"かった",opts:["かった", "くない", "い", "がっている"],exp:"ほしい geçmiş: ほしかった"},
 {tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"なに が ___ ですか？\n🇹🇷 Ne istiyorsunuz?\n💡 なに=ne",ans:"ほしい",opts:["ほしい", "たい", "ほしくない", "ほしかった"],exp:"Nesne sorusu: なにがほしい?"},
@@ -202,9 +202,9 @@ var POOL=[
 {tp:"rule",lb:"Kural",lc:"lm",q:"3.şahıs için ほしい nasıl kullanılır?",ans:"ほしがっている (istiyor gibi)",opts:["ほしがっている (istiyor gibi)", "ほしい (direkt)", "ほしです", "ほしくある"],exp:"3.şahıs ほしがっている"},
 {tp:"rule",lb:"Kural",lc:"lm",q:"ほしい hangi sıfat türü gibi çekimlenir?",ans:"い-sıfat gibi",opts:["い-sıfat gibi", "な-sıfat gibi", "Fiil gibi", "Özel çekim"],exp:"ほしい = い-sıfat çekimi"},
 {tp:"check",lb:"Doğru cümle hangisi?",lc:"lr",q:"\"Yeni elbise istiyorum.\" demek istiyorsun.\n💡 あたらしい=yeni | ふく=elbise",ans:"あたらしい ふく が ほしい です。",opts:["あたらしい ふく が ほしい です。", "あたらしい ふく を ほしい です。", "あたらしい ふく は ほしい です。", "あたらしい ふく に ほしい です。"],exp:"Nesne arzusu: nesne + が + ほしい"},
-{tp:"check",lb:"Doğru cümle hangisi?",lc:"lr",q:"\"Hiçbir şey istemiyorum.\" demek istiyorsun.",ans:"なに も ほしくない です。",opts:["なに も ほしくない です。", "なに も ほしい です。", "なに も ほしかった です。", "なに も ほしがっている です。"],exp:"なにも + ほしくない = hiçbir şey istemiyorum"},
+{tp:"check",lb:"Doğru cümle hangisi?",lc:"lr",q:"\"Hiçbir şey istemiyorum.\" demek istiyorsun.",ans:"なに も ほしくない です。",opts:["なに も ほしくない です。", "なに も ほしい です。", "なに も ほしかったです。", "なに も ほしがっている です。"],exp:"なにも + ほしくない = hiçbir şey istemiyorum"},
 {tp:"trans",lb:"Türkçeyi Çevir",lc:"lc",q:"\"Ne doğum günü hediyesi istersiniz?\" demek istiyorsun.\n💡 たんじょうびプレゼント=doğum günü hediyesi | なに=ne",ans:"たんじょうびプレゼント は なに が ほしい ですか。",opts:["たんじょうびプレゼント は なに が ほしい ですか。", "たんじょうびプレゼント に なに が ほしい ですか。", "たんじょうびプレゼント は なに を ほしい ですか。", "たんじょうびプレゼント が なに は ほしい ですか。"],exp:"なにがほしいですか = ne istersiniz"},
-{tp:"trans",lb:"Türkçeyi Çevir",lc:"lc",q:"\"Çocukken çok şey isterdim.\" demek istiyorsun.\n💡 こどものとき=çocukken | いろいろ=çeşitli",ans:"こどものとき、いろいろ ほしかった です。",opts:["こどものとき、いろいろ ほしかった です。", "こどものとき、いろいろ ほしくない です。", "こどものとき、いろいろ ほしい です。", "こどものとき、いろいろ たかった です。"],exp:"Geçmiş ほしかった"},
+{tp:"trans",lb:"Türkçeyi Çevir",lc:"lc",q:"\"Çocukken çok şey isterdim.\" demek istiyorsun.\n💡 こどものとき=çocukken | いろいろ=çeşitli",ans:"こどものとき、いろいろ ほしかったです。",opts:["こどものとき、いろいろ ほしかったです。", "こどものとき、いろいろ ほしくない です。", "こどものとき、いろいろ ほしい です。", "こどものとき、いろいろ たかったです。"],exp:"Geçmiş ほしかった"},
 {tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「おかねがいくらあってもほしい。」\n💡 おかね=para | いくら=ne kadar | あっても=olsa bile",ans:"Para ne kadar olsa da daha fazla istiyorum.",opts:["Para ne kadar olsa da daha fazla istiyorum.", "Para istemiyorum.", "Para yeterli.", "Para nerede?"],exp:"ほしい = istiyorum (güçlü arzu)"},
 {tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"かれ は あたらしい くるま を ほし___ います。\n🇹🇷 O yeni araba istiyor (gibi görünüyor). (3.şahıs)\n💡 くるま=araba",ans:"がって",opts:["がって", "くて", "かって", "いて"],exp:"3.şahıs: ほしがっている"}
 ];
