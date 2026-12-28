@@ -2,360 +2,219 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>N5-001 だ・です | N5 Gramer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ders</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#fff;--bg2:#f5f5f4;--bg3:#e8e8e7;
-  --text:#1a1a1a;--text2:#5a5a5a;--text3:#999;
-  --border:rgba(0,0,0,0.09);--border2:rgba(0,0,0,0.16);
-  --p50:#EEEDFE;--p100:#D5D2FA;--p200:#AFA9EC;
-  --p600:#534AB7;--p800:#3C3489;--p900:#26215C;
-  --t50:#E1F5EE;--t400:#1D9E75;--t600:#0F6E56;--t800:#085041;
-  --a50:#FFF3DC;--a400:#D4920A;--a600:#BA7517;--a800:#7A4A00;
-  --r50:#FEF0F0;--r400:#D94040;--r600:#A32D2D;
-  --g50:#F0F7FF;--g400:#2E7DB0;--g600:#1B5E8A;
-  --rm:10px;--rl:14px;
-}
-@media(prefers-color-scheme:dark){:root{
-  --bg:#1c1c1a;--bg2:#252523;--bg3:#2f2f2d;
-  --text:#f0f0ee;--text2:#b0b0ae;--text3:#707070;
-  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.15);
-  --p50:#1e1a48;--p100:#2a2466;--p200:#3C3489;
-  --p600:#AFA9EC;--p800:#CECBF6;--p900:#EEEDFE;
-  --t50:#072e1e;--t400:#9FE1CB;--t600:#9FE1CB;--t800:#9FE1CB;
-  --a50:#2e1e00;--a400:#FAC775;--a600:#FAC775;--a800:#FAC775;
-  --r50:#2e0e0e;--r400:#F09595;--r600:#F09595;
-  --g50:#0d1f2e;--g400:#7ABEE0;--g600:#7ABEE0;
-}}
+:root{--bg:#1c1c1a;--card:#252523;--soft:#2f2f2d;--text:#f0f0ee;--dim:#b9b9b6;--line:#45453f;
+--acc:#AFA9EC;--accbg:#262152;--btn:#534AB7;--btnh:#6258c9;
+--ok:#9FE1CB;--okbg:#08301f;--no:#F5A3A3;--nobg:#361212;--warn:#FAC775;--warnbg:#332300}
+:root[data-theme=light]{--bg:#e8e8e7;--card:#fff;--soft:#f4f4f3;--text:#1a1a1a;--dim:#555;--line:#d6d6d2;
+--acc:#453CA3;--accbg:#EEEDFE;--ok:#085041;--okbg:#E1F5EE;--no:#8f2323;--nobg:#FEF0F0;--warn:#6d4100;--warnbg:#FFF3DC}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',sans-serif;background:var(--bg3);min-height:100vh;padding:1.5rem 1rem;color:var(--text);line-height:1.6}
-.app{width:100%;max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
-/* NAV */
-.top-nav{display:flex;align-items:center;gap:8px}
-.back-btn{font-size:13px;color:var(--text2);text-decoration:none;padding:6px 12px;background:var(--bg);border:.5px solid var(--border);border-radius:20px}
-.back-btn:hover{color:var(--text);background:var(--bg2)}
-.page-nav{display:flex;gap:8px;margin-left:auto}
-.nav-arrow{font-size:13px;color:var(--p600);text-decoration:none;padding:6px 12px;background:var(--bg);border:.5px solid var(--border);border-radius:20px}
-.nav-arrow:hover{background:var(--p50)}
-/* HERO */
-.hero{background:linear-gradient(135deg,#26215C,#534AB7);border-radius:var(--rl);padding:2rem 1.5rem;text-align:center;position:relative;overflow:hidden}
-.hero::before{content:'は';position:absolute;font-family:'Noto Serif JP',serif;font-size:180px;font-weight:700;color:rgba(255,255,255,0.05);top:-20px;right:-10px;line-height:1}
-.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.85);font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:1rem}
-.hero-jp{font-family:'Noto Serif JP',serif;font-size:64px;font-weight:700;color:#fff;line-height:1;margin-bottom:.5rem}
-.hero-romaji{font-size:14px;color:rgba(255,255,255,0.65);margin-bottom:.5rem}
-.hero-tr{font-size:20px;font-weight:600;color:#fff;margin-bottom:.25rem}
-.hero-sub{font-size:13px;color:rgba(255,255,255,0.6)}
-/* KART */
-.card{background:var(--bg);border:.5px solid var(--border);border-radius:var(--rl);overflow:hidden}
-.card-header{display:flex;align-items:center;justify-content:space-between;padding:.875rem 1.25rem;background:var(--bg2);border-bottom:.5px solid var(--border);cursor:pointer;user-select:none}
-.card-header-title{font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
-.card-toggle{font-size:12px;color:var(--text3)}
-.card-body{padding:1.25rem}
-/* AÇIKLAMA */
-.explain-text{font-size:14.5px;color:var(--text);line-height:1.75;margin-bottom:1rem}
-.explain-text strong{color:var(--p600)}
-.explain-text em{font-style:normal;color:var(--a600);font-weight:500}
-/* FORMULA */
-.formula-wrap{background:var(--p50);border:.5px solid var(--p100);border-radius:var(--rm);padding:1rem 1.25rem;margin-bottom:.875rem}
-.formula-row{display:flex;align-items:center;gap:8px;margin-bottom:.5rem;flex-wrap:wrap}
-.formula-row:last-child{margin-bottom:0}
-.f-box{padding:5px 14px;border-radius:6px;font-size:13px;font-weight:500;white-space:nowrap}
-.f-topic{background:rgba(83,74,183,0.15);color:var(--p800);border:.5px solid var(--p200)}
-.f-verb{background:rgba(29,158,117,0.15);color:var(--t600);border:.5px solid var(--t400)}
-.f-particle{background:var(--p600);color:#fff;font-family:'Noto Serif JP',serif;font-size:16px;font-weight:700;padding:4px 14px}
-.f-neg{background:rgba(217,64,64,0.12);color:var(--r600);border:.5px solid var(--r400)}
-.f-cop{background:rgba(29,158,117,0.15);color:var(--t600);border:.5px solid var(--t400)}
-.f-form{background:rgba(186,117,23,0.12);color:var(--a800);border:.5px solid var(--a400)}
-.conj-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:.5rem}
-.conj-table th{background:var(--bg2);padding:8px 10px;text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);border-bottom:.5px solid var(--border2)}
-.conj-table td{padding:8px 10px;border-bottom:.5px solid var(--border);color:var(--text2)}
-.conj-table td.jp{font-family:'Noto Serif JP',serif;font-weight:600;color:var(--text)}
-.conj-table tr:last-child td{border-bottom:none}
-.sec-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:.625rem}
-.f-result{background:rgba(186,117,23,0.12);color:var(--a800);border:.5px solid var(--a400);font-size:12px;padding:4px 12px}
-.f-op{font-size:16px;color:var(--text3);font-weight:300}
-.formula-note{font-size:12px;color:var(--text2);margin-top:.5rem;padding-left:4px}
-/* ÖRNEKLER */
-.examples{display:flex;flex-direction:column;gap:.75rem}
-.ex-card{border-radius:var(--rm);overflow:hidden;border:.5px solid var(--border)}
-.ex-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--p600);color:#fff;border-radius:50%;font-size:10px;font-weight:700;flex-shrink:0}
-.ex-top{padding:.875rem 1rem .5rem;background:var(--bg);display:flex;gap:10px;align-items:flex-start}
-.ex-text{flex:1}
-.ex-jp{font-family:'Noto Serif JP',serif;font-size:17px;color:var(--text);margin-bottom:3px;line-height:1.5}
-.ex-jp .hl{color:var(--p600);font-weight:700;background:var(--p50);border-radius:3px;padding:0 2px}
-.ex-romaji{font-size:12px;color:var(--p600);font-style:italic;margin-bottom:2px}
-.ex-turkish{font-size:14px;color:var(--text2)}
-.ex-bottom{padding:.5rem 1rem .75rem 1rem;background:var(--bg2);border-top:.5px solid var(--border);display:flex;flex-wrap:wrap;gap:6px}
-.vocab-chip{font-size:11.5px;background:var(--bg);border:.5px solid var(--border2);border-radius:20px;padding:2px 10px;color:var(--text2)}
-.vocab-chip strong{color:var(--text);font-weight:600}
-/* KARŞILAŞTIRMA */
-.compare-wrap{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.875rem}
-.compare-card{border-radius:var(--rm);padding:1rem;border:.5px solid var(--border)}
-.compare-card.c-a{background:var(--p50);border-color:var(--p200)}
-.compare-card.c-b{background:var(--t50);border-color:var(--t400)}
-.compare-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.5rem}
-.compare-card.c-a .compare-label{color:var(--p800)}
-.compare-card.c-b .compare-label{color:var(--t800)}
-.compare-jp{font-family:'Noto Serif JP',serif;font-size:20px;font-weight:700;margin-bottom:.25rem}
-.compare-card.c-a .compare-jp{color:var(--p900)}
-.compare-card.c-b .compare-jp{color:var(--t800)}
-.compare-desc{font-size:12px;color:var(--text2);line-height:1.5}
-/* İPUÇLARI */
-.tip{border-radius:var(--rm);padding:.875rem 1rem;font-size:13.5px;line-height:1.65;margin-bottom:.625rem;display:flex;gap:10px}
-.tip:last-child{margin-bottom:0}
-.tip-icon{font-size:18px;flex-shrink:0;margin-top:1px}
-.tip-text{flex:1}
-.tip.tip-info{background:var(--a50);border:.5px solid var(--a400);color:var(--a800)}
-.tip.tip-warn{background:var(--r50);border:.5px solid var(--r400);color:var(--r600)}
-.tip.tip-note{background:var(--g50);border:.5px solid var(--g400);color:var(--g600)}
-/* TEST */
-.test-wrap{background:var(--bg);border:.5px solid var(--border);border-radius:var(--rl);overflow:hidden}
-.test-header{background:var(--a50);border-bottom:.5px solid var(--a400);padding:.875rem 1.25rem;display:flex;align-items:center;justify-content:space-between}
-.test-title{font-size:14px;font-weight:600;color:var(--a800);display:flex;align-items:center;gap:8px}
-.test-score{font-size:13px;font-weight:500;color:var(--a600)}
-.progress{height:3px;background:var(--bg2)}
-.progress-fill{height:100%;background:var(--a600);transition:width .35s;width:0}
-.test-body{padding:1.25rem}
-.q-label{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;padding:3px 10px;border-radius:20px;margin-bottom:.875rem}
-.q-label.lm{background:var(--t50);color:var(--t800)}
-.q-label.lc{background:var(--p50);color:var(--p800)}
-.q-label.lr{background:var(--a50);color:var(--a800)}
-.q-text{font-size:15px;color:var(--text);line-height:1.65;white-space:pre-line}
-.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:1rem}
-.q-opt{background:var(--bg2);border:.5px solid var(--border2);border-radius:var(--rm);padding:11px 14px;font-size:13.5px;cursor:pointer;color:var(--text);text-align:left;font-family:inherit;transition:all .15s;line-height:1.4;width:100%}
-.q-opt:hover:not(:disabled){background:var(--p50);border-color:var(--p200)}
-.q-opt.ok{background:var(--t50);border-color:var(--t400);color:var(--t800);font-weight:500}
-.q-opt.ng{background:var(--r50);border-color:var(--r400);color:var(--r600)}
-.q-opt.show{background:var(--t50);border-color:var(--t400);color:var(--t800)}
-.q-feedback{margin-top:.875rem;padding:.75rem 1rem;border-radius:var(--rm);font-size:13.5px;line-height:1.5;display:none}
-.q-feedback.ok{display:block;background:var(--t50);color:var(--t800);border:.5px solid var(--t400)}
-.q-feedback.ng{display:block;background:var(--r50);color:var(--r600);border:.5px solid var(--r400)}
-.q-next{margin-top:1rem;width:100%;padding:11px;background:var(--p600);color:#fff;border:none;border-radius:var(--rm);font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;display:none}
-.q-next:hover{background:var(--p800)}
-/* SONUÇ */
-.result-wrap{padding:2rem 1.25rem;text-align:center}
-.result-emoji{font-size:54px;margin-bottom:1rem}
-.result-score{font-size:40px;font-weight:500;color:var(--p800);margin-bottom:.25rem}
-.result-label{font-size:15px;color:var(--text2);margin-bottom:1.5rem}
-.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.5rem}
-.rs-box{background:var(--bg2);border-radius:var(--rm);padding:12px 8px;text-align:center}
-.rs-val{font-size:24px;font-weight:500}
-.rs-lbl{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-top:3px}
-.rs-ok{color:var(--t600)}.rs-ng{color:var(--r600)}.rs-tot{color:var(--text3)}
-.type-summary{text-align:left;margin-bottom:1.25rem}
-.ts-row{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--bg2);border-radius:6px;font-size:12.5px;margin-bottom:4px}
-.ts-lbl{color:var(--text2)}.ts-val{font-weight:600}
-.result-btns{display:flex;gap:8px;justify-content:center;margin-top:1.25rem}
-.r-btn{padding:10px 24px;background:var(--p600);color:#fff;border:none;border-radius:var(--rm);font-size:13.5px;font-weight:500;cursor:pointer;font-family:inherit;text-decoration:none}
-.r-btn:hover{background:var(--p800)}
-.r-btn.outline{background:var(--bg);border:.5px solid var(--border2);color:var(--text)}
-.r-btn.outline:hover{background:var(--bg2)}
-.detail-section{text-align:left;border-top:.5px solid var(--border);padding-top:1.25rem;margin-top:1.25rem}
-.detail-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:.875rem}
-.d-row{display:flex;gap:10px;padding:8px 0;border-bottom:.5px solid var(--border);align-items:flex-start}
-.d-row:last-child{border-bottom:none}
-.d-num{min-width:22px;font-size:11px;color:var(--text3);padding-top:2px}
-.d-content{flex:1}
-.d-q{font-size:12.5px;color:var(--text);white-space:pre-line;margin-bottom:2px}
-.d-ans{font-size:12px}
-.d-correct{color:var(--t600)}
-.d-wrong{color:var(--r600)}
-.d-badge{font-size:10.5px;padding:2px 8px;border-radius:20px;flex-shrink:0}
-.d-badge.ok{background:var(--t50);color:var(--t800)}
-.d-badge.ng{background:var(--r50);color:var(--r600)}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;padding:1.25rem 1rem}
+.app{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
+.jp{font-family:'Noto Serif JP',serif}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav .sp{margin-left:auto}
+.pill{font:inherit;font-size:13px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 12px;text-decoration:none;cursor:pointer}
+.hero{border-radius:14px;padding:2rem 1.25rem;text-align:center;color:#fff}
+.hero .badge{font-size:11px;letter-spacing:1px;font-weight:600;opacity:.85}
+.hero h1{font-size:56px;line-height:1.3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+summary{cursor:pointer;padding:.85rem 1.25rem;font-weight:600;background:var(--soft)}
+.body{padding:1.1rem 1.25rem;font-size:14.5px}
+.body>*+*{margin-top:.8rem}
+.body b{color:var(--acc)}
+ul.goals{padding-left:1.2rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:12px}
+td,.ex .s{word-break:keep-all}
+@media(max-width:480px){.body{padding:1rem .8rem;}table{font-size:12.5px}th,td{padding:6px 5px}}
+.tip{border-radius:10px;padding:.8rem 1rem;border:1px solid}
+.tip.info{background:var(--accbg);border-color:var(--acc)}
+.tip.warn{background:var(--warnbg);border-color:var(--warn)}
+.tip b{color:inherit}
+.formula{background:var(--accbg);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:6px}
+.formula div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:2px 10px;font-size:13px}
+.ex{border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
+.ex .s{font-size:19px}.ex mark{background:var(--accbg);color:var(--acc);border-radius:3px;padding:0 3px;font-weight:700}
+.ro{color:var(--acc);font-size:12.5px;font-style:italic}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.test-top{display:flex;justify-content:space-between;gap:8px;padding:.85rem 1.25rem;background:var(--warnbg);color:var(--warn);font-weight:600}
+.bar{height:4px;background:var(--soft)}.bar i{display:block;height:100%;width:0;background:var(--warn);transition:width .3s}
+.q{font-size:15.5px;white-space:pre-line;margin-top:.5rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:480px){.opts{grid-template-columns:1fr}.hero h1{font-size:44px}}
+.opt{font:inherit;text-align:left;color:var(--text);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.fb{border-radius:10px;padding:.75rem 1rem;white-space:pre-line}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--nobg);color:var(--no)}
+.go{font:inherit;font-weight:600;color:#fff;background:var(--btn);border:0;border-radius:10px;padding:11px 18px;cursor:pointer;width:100%}
+.go:hover{background:var(--btnh)}
+.score{text-align:center;font-size:38px;font-weight:600;color:var(--acc)}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="top-nav">
-    <a class="back-btn" href="../index.html">← Ana Sayfa</a>
-    <div class="page-nav"><a class="nav-arrow" href="N5_002.html">Sonraki →</a></div>
-  </div>
-
-  <div class="hero" style="background:linear-gradient(135deg,#26215C,#534AB7)">
-    <div class="hero-badge">N5 · 001 · Temel Yüklem</div>
-    <div class="hero-jp">だ・です</div>
-    <div class="hero-romaji">da / desu</div>
-    <div class="hero-tr">…dir, …dır (temel yüklem)</div>
-    <div class="hero-sub">Japoncanın en temel yüklemi — am, is, are</div>
-  </div>
-
-  <div class="card" id="lessonCard">
-    <div class="card-header" onclick="toggleCard('lessonBody','lessonToggle')">
-      <div class="card-header-title">📖 Ders — N5-001</div>
-      <div class="card-toggle" id="lessonToggle">Gizle ▲</div>
-    </div>
-    <div class="card-body" id="lessonBody">
-      <p class="explain-text"><strong>だ / です</strong> Japoncanın en temel yüklemidir: cümlenin <strong>sonunda</strong> bulunur ve "…dır, …dir, …yım" anlamı katar. Türkçedeki "olmak" fiilinin karşılığıdır. Japoncada "Ben öğrenciyim" denirken <em>わたし は がくせい です</em> kurarız — "Ben öğrenci <strong>yim</strong>" gibi, yani "olmak" anlamı cümlenin sonunda yer alır.</p>
-      <p class="explain-text">Japoncada bir cümle üç şekilde kurulabilir:<br>
-      <strong>1. İsim + です/だ</strong> → 「がくせい です」(öğrenciyim)<br>
-      <strong>2. İsim + じゃありません / ではありません</strong> → 「がくせい じゃありません」(öğrenci değilim)<br>
-      <strong>3. İsim + でした / だった</strong> → 「がくせい でした」(öğrenciydim)<br>
-      Fiil kullanılmaz — yüklem daima bu "olmak" kalıbıyla kurulur.</p>
-      <p class="explain-text">Günlük konuşmada <em>だ</em> (sade) kullanılır; resmi/kibar durumlarda <em>です</em>. Yeni öğrenenler için <em>です</em> her zaman güvenlidir. <strong>だ → です ikilisi tek başına bir kelimedir</strong>, ikisi birlikte değil: "がくせい だ です" ❌ gibi kullanılmaz. Hangisini seçtiysen, olumsuz/geçmiş çekimlerini de ondan türetirsin.</p>
-      <div style="margin-bottom:.875rem"><div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:.625rem">Yapı</div><div class="formula-wrap"><div class="formula-row"><span class="f-box f-topic">İsim / な-sıfat</span><span class="f-op">+</span><span class="f-box f-particle">+ です / だ</span><span class="f-op">→</span><span class="f-result">…dir, …yım (olumlu)</span></div><div class="formula-row"><span class="f-box f-topic">İsim / な-sıfat</span><span class="f-op">+</span><span class="f-box f-neg">+ じゃない / ではない</span><span class="f-op">→</span><span class="f-result">…değil (olumsuz)</span></div><div class="formula-row"><span class="f-box f-topic">İsim / な-sıfat</span><span class="f-op">+</span><span class="f-box f-cop">+ でした / だった</span><span class="f-op">→</span><span class="f-result">…dı, …di (geçmiş)</span></div><div class="formula-row"><span class="f-box f-topic">İsim / な-sıfat</span><span class="f-op">+</span><span class="f-box f-neg">+ じゃなかった / ではありませんでした</span><span class="f-op">→</span><span class="f-result">…değildi (geçmiş olumsuz)</span></div><div class="formula-row"><span class="f-box f-topic">İsim / な-sıfat</span><span class="f-op">+</span><span class="f-box f-particle">+ ですか</span><span class="f-op">→</span><span class="f-result">…mı? (soru)</span></div><div class="formula-note">💡 Soru cümlesinde cümle sonunda ses yükselmesi olur (rise). ですか = soru eki.</div></div></div>
-      <div style="margin-bottom:1.25rem"><div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:.625rem">Karşılaştırma</div><div class="compare-wrap"><div class="compare-card c-a"><div class="compare-label">Sade (だ)</div><div class="compare-jp">がくせいだ。</div><div class="compare-desc">Arkadaş, aile, günlük konuşma</div></div><div class="compare-card c-b"><div class="compare-label">Resmi (です)</div><div class="compare-jp">がくせいです。</div><div class="compare-desc">Tanımadık kişi, iş, okul, resmi</div></div></div>
-      <table class="conj-table"><tr><th>Zaman</th><th>Olumlu</th><th>Olumsuz</th></tr>
-      <tr><td>Şimdi (geniş)</td><td class="jp">です / だ</td><td class="jp">じゃありません / じゃない です · ではありません / ではない です</td></tr>
-      <tr><td>Geçmiş</td><td class="jp">でした / だった</td><td class="jp">じゃありませんでした / じゃなかった · ではありませんでした / ではなかった</td></tr>
-      </table></div>
-      <div style="margin-bottom:1.25rem"><div class="sec-label">い-sıfatlar bu kalıptan MI? — Evet, ama çekimleri farklı</div>
-      <table class="conj-table"><tr><th>Zaman</th><th>Olumlu</th><th>Olumsuz</th></tr>
-      <tr><td>Şimdi</td><td class="jp">い-sıfat ( kendisi yüklem) — 例如: たかい です</td><td class="jp">~くない です / ~くない でした</td></tr>
-      <tr><td>Geçmiş</td><td class="jp">~かった です</td><td class="jp">~くなかった です</td></tr>
-      </table>
-      <div class="formula-note">💡 い-sıfatların kökü zaten "olmak" anlamı taşır — bu yüzden だ/ではありません EKLENMEZ. Ama です/でした eklenebilir (kibar stil).</div></div>
-      <div style="margin-bottom:1.25rem"><div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:.625rem">Örnek Cümleler</div><div class="examples"><div class="ex-card"><div class="ex-top"><div class="ex-num">1</div><div class="ex-text"><div class="ex-jp">わたし は がくせい <span class="hl">です</span>。</div><div class="ex-romaji">watashi wa gakusei desu.</div><div class="ex-turkish">Ben öğrenciyim.</div></div></div><div class="ex-bottom"><span class="vocab-chip"><strong>わたし</strong> = ben</span><span class="vocab-chip"><strong>がくせい</strong> = öğrenci</span><span class="vocab-chip"><strong>です</strong> = …yım/dir</span></div></div><div class="ex-card"><div class="ex-top"><div class="ex-num">2</div><div class="ex-text"><div class="ex-jp">これ は ほん <span class="hl">じゃありません</span>。</div><div class="ex-romaji">kore wa hon ja nai desu.</div><div class="ex-turkish">Bu kitap değil.</div></div></div><div class="ex-bottom"><span class="vocab-chip"><strong>これ</strong> = bu</span><span class="vocab-chip"><strong>ほん</strong> = kitap</span><span class="vocab-chip"><strong>じゃありません</strong> = değil (resmi)</span></div></div><div class="ex-card"><div class="ex-top"><div class="ex-num">3</div><div class="ex-text"><div class="ex-jp">きのう は やすみ <span class="hl">でした</span>。</div><div class="ex-romaji">kinō wa yasumi deshita.</div><div class="ex-turkish">Dün tatildi.</div></div></div><div class="ex-bottom"><span class="vocab-chip"><strong>きのう</strong> = dün</span><span class="vocab-chip"><strong>やすみ</strong> = tatil</span><span class="vocab-chip"><strong>でした</strong> = …dı/di</span></div></div><div class="ex-card"><div class="ex-top"><div class="ex-num">4</div><div class="ex-text"><div class="ex-jp">あの ひと は せんせい <span class="hl">ですか</span>？</div><div class="ex-romaji">ano hito wa sensei desu ka?</div><div class="ex-turkish">O kişi öğretmen mi?</div></div></div><div class="ex-bottom"><span class="vocab-chip"><strong>あのひと</strong> = o kişi</span><span class="vocab-chip"><strong>せんせい</strong> = öğretmen</span><span class="vocab-chip"><strong>ですか</strong> = …mı?</span></div></div><div class="ex-card"><div class="ex-top"><div class="ex-num">5</div><div class="ex-text"><div class="ex-jp">ここ は としょかん <span class="hl">ではありません</span>。</div><div class="ex-romaji">koko wa toshokan dewa arimasen.</div><div class="ex-turkish">Burası kütüphane değil.</div></div></div><div class="ex-bottom"><span class="vocab-chip"><strong>ここ</strong> = burası</span><span class="vocab-chip"><strong>としょかん</strong> = kütüphane</span><span class="vocab-chip"><strong>ではありません</strong> = değil (resmi)</span></div></div><div class="ex-card"><div class="ex-top"><div class="ex-num">6</div><div class="ex-text"><div class="ex-jp">かれ は いしゃ <span class="hl">だった</span>。</div><div class="ex-romaji">kare wa isha datta.</div><div class="ex-turkish">O doktordu. (sade geçmiş)</div></div></div><div class="ex-bottom"><span class="vocab-chip"><strong>かれ</strong> = o (erkek)</span><span class="vocab-chip"><strong>いしゃ</strong> = doktor</span><span class="vocab-chip"><strong>だった</strong> = …dı (sade)</span></div></div></div></div>
-      <div><div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:.625rem">Dikkat Noktaları</div><div class="tip tip-info"><div class="tip-icon">💡</div><div class="tip-text"><strong>い-sıfatlar</strong> (たかい、さむい vb.) zaten yüklem olarak kullanılır. Bunlara <strong>だ eklenmez</strong>: さむい<s>だ</s> ❌ → さむい ✅ / さむいです ✅</div></div><div class="tip tip-warn"><div class="tip-icon">⚠️</div><div class="tip-text">な-sıfatlar (きれい、しずか vb.) + だ/です: きれいです ✅ / きれいだ ✅ — ama きれい<s>いです</s> ❌</div></div><div class="tip tip-note"><div class="tip-icon">🗣️</div><div class="tip-text"><strong>そうです</strong> = "Öyle, evet." — kısa onay cümlesi olarak çok kullanılır.</div></div>
-      <div class="tip tip-info"><div class="tip-icon">💡</div><div class="tip-text"><strong>です vs である:</strong> "である" yazı dilinde çok resmidir (makale, resmi metin). Konuşmada kullanılmaz. N5'te sadece です/だ bilmen yeterli.</div></div>
-      <div class="tip tip-warn"><div class="tip-icon">⚠️</div><div class="tip-text"><strong>Sade geçmişin kuralı:</strong> だ → だった (だ + った). だった です ❌, でした だ ❌ gibi karıştırmalar YAPILMAZ. Her zaman tek kalıp: だった veya でした.</div></div></div>
-    </div>
-  </div>
-
-  <div class="test-wrap">
-    <div class="test-header">
-      <div class="test-title">📝 Test — だ・です</div>
-      <div class="test-score" id="scoreDisplay">Hazır</div>
-    </div>
-    <div class="progress"><div class="progress-fill" id="prog"></div></div>
-    <div class="test-body" id="tv"></div>
-    <div class="test-body" id="rv" style="display:none"></div>
-  </div>
+  <nav id="nav"></nav>
+  <header class="hero" id="hero"></header>
+  <main id="lesson" style="display:contents"></main>
+  <section class="card">
+    <div class="test-top"><span id="ttitle"></span><span id="score"></span></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="body" id="test"></div>
+  </section>
 </div>
 <script>
-var POOL=[
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"わたし は がくせい ___。\n🇹🇷 Ben öğrenciyim.\n💡 がくせい=öğrenci",ans:"です",opts:["です", "だった", "じゃない", "でした"],exp:"Olumlu geniş zaman, resmi → です"},
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"これ は ほん ___。\n🇹🇷 Bu kitap değil.\n💡 ほん=kitap",ans:"じゃない",opts:["じゃない", "です", "でした", "だった"],exp:"Olumsuz geniş → じゃない"},
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"きのう は やすみ ___。\n🇹🇷 Dün tatildi. (resmi)\n💡 きのう=dün | やすみ=tatil",ans:"でした",opts:["でした", "です", "じゃない", "だった"],exp:"Geçmiş resmi → でした"},
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"かれ は いしゃ ___。\n🇹🇷 O doktordu. (sade)\n💡 かれ=o (erkek) | いしゃ=doktor",ans:"だった",opts:["だった", "でした", "です", "じゃない"],exp:"Geçmiş sade → だった"},
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"あの ひと は せんせい ___ か？\n🇹🇷 O kişi öğretmen mi?\n💡 せんせい=öğretmen",ans:"です",opts:["です", "だった", "でした", "じゃない"],exp:"Soru → ですか"},
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"むかし、ここ は こうえん ___ でした。\n🇹🇷 Eskiden burası parktı.\n💡 むかし=eskiden | こうえん=park",ans:"でした",opts:["でした", "です", "じゃない", "じゃありません"],exp:"Olumlu geçmiş (isim yüklemi) → でした"},
-{tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「これ は なん です か。」\n💡 これ=bu | なん=ne",ans:"Bu nedir?",opts:["Bu nedir?", "Bu nerede?", "Bu kim?", "Bu benim mi?"],exp:"これ=bu, なん=ne, ですか=soru → Bu nedir?"},
-{tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「あの レストラン は ゆうめい です。」\n💡 レストラン=restoran | ゆうめい=ünlü",ans:"O restoran ünlü.",opts:["O restoran ünlü.", "O restoran ünlü mü?", "O restoran ünlü değil.", "Hangi restoran?"],exp:"ゆうめいです → ünlü (olumlu geniş)"},
-{tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「わたし は にほんじん ではありません。」\n💡 にほんじん=Japon | ではありません=değilim",ans:"Ben Japon değilim.",opts:["Ben Japon değilim.", "Ben Japonım.", "Sen Japon değilsin.", "O Japon değil."],exp:"ではありません = resmi olumsuz"},
-{tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「きのう は さむかった です。」\n💡 きのう=dün | さむかった=soğuktu (い-sıfat geçmiş)",ans:"Bu cümle hatalı — doğrusu: 「きのう は さむかったです。」",opts:["Bu cümle hatalı — doğrusu: 「きのう は さむかったです。」", "Dün soğuktu.", "Bugün soğuk.", "Dün soğuk muydu?"],exp:"い-sıfat geçmişine です eklenmez: さむかったです ✅ / さむかった です ❌"},
-{tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「そうです か！」\n💡 そう=öyle",ans:"Öyle mi! / Öylemiş!",opts:["Öyle mi! / Öylemiş!", "Evet, öyle.", "Hayır öyle değil.", "Neden öyle?"],exp:"そうですか = şaşkınlık/bilgi edinme"},
-{tp:"rule",lb:"Kural",lc:"lm",q:"い-sıfat olan「さむい (soğuk)」için DOĞRU kullanım hangisi?",ans:"さむい です",opts:["さむい です", "さむい だ です", "さむい だ", "さむいな です"],exp:"い-sıfat + です: さむいです ✅ / さむいだ ❌"},
-{tp:"rule",lb:"Kural",lc:"lm",q:"「じゃない」ile「ではない」farkı nedir?",ans:"Aynı anlam — ではない daha resmi",opts:["Aynı anlam — ではない daha resmi", "Farklı anlam", "じゃない geçmiş; ではない şimdi", "じゃない yanlış"],exp:"じゃない=sade | ではない=resmi yazı"},
-{tp:"rule",lb:"Kural",lc:"lm",q:"「でした」ile「だった」farkı nedir?",ans:"Aynı anlam — でした resmi, だった sade",opts:["Aynı anlam — でした resmi, だった sade", "Farklı zaman", "でした olumsuz", "だった yanlış"],exp:"でした=kibar geçmiş | だった=sade geçmiş"},
-{tp:"check",lb:"Doğru cümle hangisi?",lc:"lr",q:"\"Bu yemek lezzetli.\" demek istiyorsun.\n💡 りょうり=yemek | おいしい=lezzetli (い-sıfat)",ans:"この りょうり は おいしい です。",opts:["この りょうり は おいしい です。", "この りょうり は おいしい だ です。", "この りょうり は おいしい でした。", "この りょうり を おいしい です。"],exp:"い-sıfat + です (だ eklenmez)"},
-{tp:"check",lb:"Doğru cümle hangisi?",lc:"lr",q:"\"Dün tatildi.\" demek istiyorsun. (resmi)\n💡 きのう=dün | やすみ=tatil",ans:"きのう は やすみ でした。",opts:["きのう は やすみ でした。", "きのう は やすみ だった です。", "きのう は やすみ です。", "きのう は やすみ だ。"],exp:"Geçmiş resmi → でした"},
-{tp:"trans",lb:"Türkçeyi Çevir",lc:"lc",q:"\"Tanaka Bey öğretmen.\" demek istiyorsun.\n💡 たなかさん=Tanaka Bey | せんせい=öğretmen",ans:"たなかさん は せんせい です。",opts:["たなかさん は せんせい です。", "たなかさん が せんせい です。", "たなかさん の せんせい です。", "たなかさん を せんせい です。"],exp:"Tanaka konu → は | öğretmen → です"},
-{tp:"trans",lb:"Türkçeyi Çevir",lc:"lc",q:"\"O kütüphane değil.\" demek istiyorsun. (resmi)\n💡 としょかん=kütüphane | ではありません=değil (resmi)",ans:"としょかん ではありません。",opts:["としょかん ではありません。", "としょかん じゃない でした。", "としょかん でした。", "としょかん だった。"],exp:"Resmi olumsuz → ではありません"},
-{tp:"trans",lb:"Türkçeyi Çevir",lc:"lc",q:"\"Burası hastane miydi?\" demek istiyorsun.\n💡 ここ=burası | びょういん=hastane",ans:"ここ は びょういん でした か。",opts:["ここ は びょういん でした か。", "ここ は びょういん です か。", "ここ は びょういん だ か。", "ここ は びょういん じゃない か。"],exp:"Geçmiş soru → でしたか"},
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"この みせ は ゆうめい です ___ 。\n🇹🇷 Bu dükkan ünlü, değil mi.\n💡 みせ=dükkan | ゆうめい=ünlü",ans:"ね",opts:["ね", "よ", "か", "が"],exp:"Onay arayışı → ね"},
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"あの ひと は だれ です ___。\n🇹🇷 O kişi kim?\n💡 だれ=kim",ans:"か",opts:["か", "ね", "よ", "が"],exp:"Soru → ですか"},
-{tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「これ は コーヒー です か？ いいえ、おちゃ です。」\n💡 おちゃ=çay",ans:"Bu kahve mi? Hayır, çay.",opts:["Bu kahve mi? Hayır, çay.", "Bu kahve. Evet, çay.", "Bu kahve değil mi? Evet, çay.", "Bu ne? Kahve."],exp:"ですか = soru; いいえ = hayır"},
-{tp:"rule",lb:"Kural",lc:"lm",q:"な-sıfat「きれい (güzel)」geçmiş resmi form hangisi?",ans:"きれい でした",opts:["きれい でした", "きれい だった です", "きれい かった", "きれい でした です"],exp:"な-sıfat + でした (い eklenmez!)"},
-{tp:"trans",lb:"Türkçeyi Çevir",lc:"lc",q:"\"Bu sınıf sessiz, değil mi.\" (ね ile)\n💡 きょうしつ=sınıf | しずか=sessiz (な-sıfat)",ans:"この きょうしつ は しずか です ね。",opts:["この きょうしつ は しずか です ね。", "この きょうしつ は しずか です よ。", "この きょうしつ は しずか です か。", "この きょうしつ は しずか でした ね。"],exp:"な-sıfat + ですね"},
-{tp:"check",lb:"Doğru cümle hangisi?",lc:"lr",q:"\"Hava soğuk değildi.\" demek istiyorsun. (い-sıfat)\n💡 てんき=hava | さむい=soğuk",ans:"きのう は さむく なかった です。",opts:["きのう は さむく なかった です。", "きのう は さむい じゃなかった です。", "きのう は さむい でした。", "きのう は さむく でした。"],exp:"い-sıfat olumsuz geçmiş: ~くなかった"},
-{tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「この まち は にぎやか じゃない です。」\n💡 まち=kasaba | にぎやか=canlı",ans:"Bu kasaba canlı değil.",opts:["Bu kasaba canlı değil.", "Bu kasaba canlı.", "Bu kasaba canlı mı?", "Hangi kasaba canlı?"],exp:"じゃないです = değil (kibar)"},
-{tp:"trans",lb:"Türkçeyi Çevir",lc:"lc",q:"\"Burası park mıydı?\" demek istiyorsun.\n💡 ここ=burası | こうえん=park",ans:"ここ は こうえん でした か。",opts:["ここ は こうえん でした か。", "ここ は こうえん です か。", "ここ は こうえん だった か。", "ここ は こうえん じゃない か。"],exp:"Geçmiş soru → でしたか"},
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"きのう は さむい ___ 。\n🇹🇷 Dün soğuktu. (resmi)\n💡 きのう=dün | さむい=soğuk (い-sıfat)",ans:"かったです",opts:["かったです", "です", "でした", "じゃない"],exp:"い-sıfat geçmiş: ~かった + です"},
-{tp:"fill",lb:"Boşluğu Doldur",lc:"lr",q:"これ は ほん ___ ありません。\n🇹🇷 Bu kitap değil. (resmi)\n💡 ほん=kitap",ans:"では",opts:["では", "です", "の", "か"],exp:"ではありません kalıbı — では ありません"},
-{tp:"mean",lb:"Bu cümle ne demek?",lc:"lc",q:"「きょう は やすみ ではありません。」\n💡 きょう=bugün | やすみ=tatil",ans:"Bugün tatil değil.",opts:["Bugün tatil değil.", "Bugün tatil.", "Bugün tatildi.", "Yarın tatil mi?"],exp:"ではありません = resmi olumsuz (şimdi)"},
-{tp:"rule",lb:"Kural",lc:"lm",q:"Olumsuz geçmişin KIBAR formu hangisi?",ans:"じゃありませんでした",opts:["じゃありませんでした", "じゃなかった です", "ではない でした", "じゃない でした"],exp:"N5 standart: じゃありませんでした"},
-{tp:"rule",lb:"Kural",lc:"lm",q:"い-sıfat「たかい」Olumsuz şimdi form hangisi?",ans:"たかく ない です",opts:["たかく ない です", "たかい ない です", "たかい じゃありません", "たかい じゃあ ない"],exp:"い→く + ない: たかくない です"},
-{tp:"check",lb:"Doğru cümle hangisi?",lc:"lr",q:"\"Dün tatil değildi.\" demek istiyorsun. (resmi)\n💡 きのう=dün | やすみ=tatil",ans:"きのう は やすみ じゃありませんでした。",opts:["きのう は やすみ じゃありませんでした。", "きのう は やすみ じゃなかった。", "きのう は やすみ さむく なかった です。", "きのう は やすみ でした。"],exp:"Olumsuz geçmiş kibar → じゃありませんでした"},
-{tp:"trans",lb:"Türkçeyi Çevir",lc:"lc",q:"\"O öğretmen değil.\" demek istiyorsun. (sade)\n💡 あの人=o kişi | せんせい=öğretmen",ans:"あの 人 は せんせい じゃない。",opts:["あの 人 は せんせい じゃない。", "あの 人 は せんせい ではありません。", "あの 人 は せんせい でした。", "あの 人 は せんせい です。"],exp:"Sade olumsuz → じゃない"}
-];
+/* ===== DERS VERİSİ: her yeni derste yalnızca bu bölüm değişir ===== */
+const LESSON={
+code:"N5-001",level:"N5",category:"Temel Yüklem",title:"だ・です",romaji:"da / desu",
+meaning:"-dır, -yım, -sın",sub:"“Ben öğrenciyim” demeyi öğreniyoruz",
+gradient:"linear-gradient(135deg,#26215C,#534AB7)",home:"../index.html",prev:null,next:"N5_002.html",
+sections:[
+{title:"🎯 Bu derste ne öğreneceksin?",blocks:[{list:["“A, B’dir” cümlesi kurmak","Olumsuz (değil) ve geçmiş (-di) yapmak","Soru sormak","い-sıfatların neden farklı olduğunu anlamak"]}]},
+{title:"🧩 Önce 4 basit kavram",blocks:[{table:[["Kavram","Ne demek?","Örnek"],["Yüklem","Cümleyi bitiren, yargıyı bildiren kısım","öğrenci<b>yim</b>"],["Partikül","Kelimenin görevini gösteren küçük ek","<span class='jp'>は</span> (wa) = konu: “... ise”"],["İsim","Kişi, yer, nesne adı","<span class='jp'>ほん</span> (hon) = kitap"],["Sıfat","Özellik bildirir. İki türü var: い ve な","<span class='jp'>さむい</span> = soğuk, <span class='jp'>しずか</span> = sessiz"]]},{tip:"Konu partikülü <b>は</b> “ha” diye yazılır ama <b>wa</b> diye okunur. Gerçek Japoncada kelimeler arasında boşluk yoktur; burada kolay okuman için boşluk koyduk."}]},
+{title:"📖 Temel mantık",blocks:[{p:"<b>です</b>, Türkçedeki “-dır, -yım, -sın” ekine benzer. Cümlenin <b>en sonuna</b> gelir ve kişiye göre değişmez."},{formula:[["A は B","です","A, B’dir (kibar)"],["A は B","だ","A, B’dir (samimi)"]]},{p:"<span class='jp'>わたし は がくせい です。</span> → watashi <i>(ben)</i> · wa <i>(konu)</i> · gakusei <i>(öğrenci)</i> · desu <i>(-yim)</i>"},{tip:"<b>です</b>: tanımadığın kişiler, okul, iş. <b>だ</b>: arkadaş ve aile. Emin değilsen です kullan. İkisi birlikte kullanılmaz: <s>がくせい だ です</s>"}]},
+{title:"🔁 4 temel biçim (isim ve な-sıfat)",blocks:[{table:[["Anlam","Kibar","Samimi"],["öğrenciyim","がくせい <b>です</b><br>gakusei desu","がくせい <b>だ</b><br>gakusei da"],["öğrenci değilim","がくせい <b>じゃありません</b><br>ja arimasen","がくせい <b>じゃない</b><br>ja nai"],["öğrenciydim","がくせい <b>でした</b><br>deshita","がくせい <b>だった</b><br>datta"],["öğrenci değildim","がくせい <b>じゃありませんでした</b><br>ja arimasen deshita","がくせい <b>じゃなかった</b><br>ja nakatta"]]},{p:"<b>じゃ</b> yerine <b>では</b> (dewa) da denir; daha resmidir. Konuşmada <b>じゃないです</b> ve <b>じゃなかったです</b> biçimleri de kibardır."}]},
+{title:"❓ Soru, onay ve vurgu",blocks:[{table:[["Sona ekle","Anlamı","Örnek"],["か (ka)","soru: mi?","せんせい です<b>か</b>。 Öğretmen mi?"],["ね (ne)","değil mi?","しずか です<b>ね</b>。 Sessiz, değil mi?"],["よ (yo)","bilgi verme, vurgu","やすみ です<b>よ</b>。 Tatil, haberin olsun."]]},{p:"Samimi soruda genelde だ atılır, ses yükseltilir: <span class='jp'>がくせい？</span> (Öğrenci misin?)"},{p:"<b>そうです</b> = “Evet, öyle.” · <b>そうですか</b> = “Öyle mi, anladım.”"}]},
+{title:"🔥 い-sıfatlar farklı çekilir",blocks:[{p:"い-sıfat kendi başına yüklemdir. です yalnızca kibarlık katar; geçmiş ve olumsuzluk <b>sıfatın kendisinde</b> değişir."},{table:[["さむい (samui) = soğuk","Kibar","Samimi"],["soğuk","さむいです","さむい"],["soğuk değil","さむくないです","さむくない"],["soğuktu","さむかったです","さむかった"],["soğuk değildi","さむくなかったです","さむくなかった"]]},{tip:"Yanlış: <s>さむいだ</s>, <s>さむいでした</s>, <s>さむいじゃない</s>",kind:"warn"},{tip:"<b>きれい</b> (güzel, temiz) ve <b>ゆうめい</b> (ünlü) い ile biter ama <b>な-sıfattır</b>: きれいでした ✅ <br>İstisna: <b>いい</b> (iyi) → よくないです, よかったです",kind:"warn"}]},
+{title:"💬 Örnek cümleler",blocks:[{examples:[
+{jp:"わたし は がくせい <mark>です</mark>。",ro:"watashi wa gakusei desu.",tr:"Ben öğrenciyim.",words:["わたし = ben","がくせい = öğrenci"]},
+{jp:"これ は ほん <mark>じゃありません</mark>。",ro:"kore wa hon ja arimasen.",tr:"Bu kitap değil.",words:["これ = bu","ほん = kitap"]},
+{jp:"きのう は やすみ <mark>でした</mark>。",ro:"kinō wa yasumi deshita.",tr:"Dün tatildi.",words:["きのう = dün","やすみ = tatil"]},
+{jp:"あの ひと は せんせい <mark>ですか</mark>。",ro:"ano hito wa sensei desu ka.",tr:"O kişi öğretmen mi?",words:["あの ひと = o kişi","せんせい = öğretmen"]},
+{jp:"ここ は としょかん <mark>ではありません</mark>。",ro:"koko wa toshokan dewa arimasen.",tr:"Burası kütüphane değil.",words:["ここ = burası","としょかん = kütüphane"]},
+{jp:"かれ は いしゃ <mark>だった</mark>。",ro:"kare wa isha datta.",tr:"O doktordu.",words:["かれ = o (erkek)","いしゃ = doktor"]},
+{jp:"きのう は <mark>さむかったです</mark>。",ro:"kinō wa samukatta desu.",tr:"Dün soğuktu.",words:["さむい = soğuk"]}]}]}
+]};
+const L={fill:"Boşluğu Doldur",mean:"Ne demek?",rule:"Kural",check:"Doğru cümle",trans:"Çeviri"};
+/* [tür, soru, okunuş, doğru, [3 yanlış], açıklama] */
+const POOL=[
+["fill","わたし は がくせい ___。\n(Ben öğrenciyim. Kibar)","watashi wa gakusei ___.","です",["でした","だった","じゃありません"],"Şimdiki zaman, olumlu, kibar: です"],
+["fill","これ は ほん ___。\n(Bu kitap değil. Samimi)","kore wa hon ___.","じゃない",["だ","でした","だった"],"Samimi olumsuz: じゃない"],
+["fill","きのう は やすみ ___。\n(Dün tatildi. Kibar)","kinō wa yasumi ___.","でした",["です","じゃありません","だった"],"Kibar geçmiş: でした"],
+["fill","かれ は いしゃ ___。\n(O doktordu. Samimi)","kare wa isha ___.","だった",["でした","だ","じゃない"],"Samimi geçmiş: だった"],
+["fill","あの ひと は せんせい ___ か。\n(O kişi öğretmen mi? Şu an)","ano hito wa sensei ___ ka.","です",["だった","でした","じゃありませんでした"],"Şimdiki zaman kibar soru: ですか"],
+["fill","むかし、ここ は こうえん ___。\n(Eskiden burası parktı. Kibar)\nむかし = eskiden, こうえん = park","mukashi, koko wa kōen ___.","でした",["です","じゃありません","だ"],"Geçmiş: でした"],
+["mean","これ は なん ですか。\nなん = ne","kore wa nan desu ka.","Bu nedir?",["Bu nerede?","Bu kim?","Bu benim mi?"],"なん = ne, か = soru"],
+["mean","あの レストラン は ゆうめい です。\nゆうめい = ünlü","ano resutoran wa yūmei desu.","O restoran ünlü.",["O restoran ünlü mü?","O restoran ünlü değil.","O restoran ünlüydü."],"です: şimdiki zaman, olumlu"],
+["mean","わたし は にほんじん ではありません。\nにほんじん = Japon","watashi wa nihonjin dewa arimasen.","Ben Japon değilim.",["Ben Japonum.","Ben Japondum.","Ben Japon muyum?"],"ではありません = değil (resmi)"],
+["mean","きのう は さむかったです。","kinō wa samukatta desu.","Dün soğuktu.",["Dün soğuk değildi.","Bugün soğuk.","Dün soğuk muydu?"],"い-sıfat geçmişi: さむい → さむかった"],
+["mean","そうですか。\nそう = öyle","sō desu ka.","Öyle mi, anladım.",["Evet, aynen öyle.","Hayır, öyle değil.","Neden öyle yaptın?"],"Yeni bilgiyi karşılama ifadesi"],
+["rule","さむい (soğuk) için DOĞRU kibar biçim hangisi?","samui","さむいです",["さむいだ","さむいだです","さむいなです"],"い-sıfata だ eklenmez"],
+["rule","じゃない ile ではない arasındaki fark nedir?","ja nai / dewa nai","Anlam aynı, ではない daha resmi",["Anlamları farklı","じゃない geçmiş, ではない şimdiki","じゃない hatalı bir biçim"],"じゃ, では’nın konuşmadaki kısalmasıdır"],
+["rule","でした ile だった arasındaki fark nedir?","deshita / datta","İkisi de geçmiş; でした kibar, だった samimi",["Biri geçmiş, biri gelecek","でした olumsuzdur","だった hatalı bir biçim"],"Zaman aynı, kibarlık düzeyi farklı"],
+["check","“Bu yemek lezzetli.”\nりょうり = yemek, おいしい = lezzetli","kono ryōri","この りょうり は おいしいです。",["この りょうり は おいしいだ。","この りょうり は おいしいでした。","この りょうり を おいしいです。"],"い-sıfat + です; konu は ile gösterilir"],
+["check","“Dün tatildi.” (kibar)","kinō, yasumi","きのう は やすみ でした。",["きのう は やすみ だったです。","きのう は やすみ です。","きのう は やすみ だ。"],"でした = kibar geçmiş"],
+["trans","“Tanaka Bey öğretmen.”","Tanaka-san, sensei","たなかさん は せんせい です。",["たなかさん を せんせい です。","たなかさん の せんせい です。","たなかさん は せんせい でした。"],"Konu は, yüklem せんせいです"],
+["trans","“Burası kütüphane değil.” (resmi)","koko, toshokan","ここ は としょかん ではありません。",["ここ は としょかん ではないでした。","ここ は としょかん でした。","ここ は としょかん だった。"],"Resmi olumsuz: ではありません"],
+["trans","“Burası hastane miydi?”\nびょういん = hastane","koko, byōin","ここ は びょういん でしたか。",["ここ は びょういん ですか。","ここ は びょういん じゃないですか。","ここ は びょういん でした。"],"Geçmiş + soru: でしたか"],
+["fill","この みせ は ゆうめい です ___。\n(Bu dükkân ünlü, değil mi?)\nみせ = dükkân","kono mise wa yūmei desu ___.","ね",["よ","か","を"],"Onay isteme: ね"],
+["fill","あの ひと は だれ です ___。\n(O kişi kim?)\nだれ = kim","ano hito wa dare desu ___.","か",["ね","よ","を"],"Soru: か"],
+["mean","これ は コーヒー ですか。 いいえ、おちゃ です。\nおちゃ = çay","kore wa kōhī desu ka. iie, ocha desu.","Bu kahve mi? Hayır, çay.",["Bu kahve mi? Evet, kahve.","Bu çay mı? Hayır, kahve.","Bu kahve değil. Çay mı?"],"いいえ = hayır"],
+["rule","きれい (güzel) sözcüğünün kibar geçmiş biçimi hangisi?","kirei","きれいでした",["きれいかったです","きれかったです","きれいだったでした"],"きれい bir な-sıfattır"],
+["trans","“Bu sınıf sessiz, değil mi?”\nきょうしつ = sınıf, しずか = sessiz","kono kyōshitsu, shizuka","この きょうしつ は しずか ですね。",["この きょうしつ は しずか ですよ。","この きょうしつ は しずか ですか。","この きょうしつ は しずか でしたね。"],"Onay isteme: ね"],
+["check","“Dün soğuk değildi.”","kinō, samui","きのう は さむくなかったです。",["きのう は さむいじゃなかったです。","きのう は さむくないでした。","きのう は さむくでした。"],"い-sıfat olumsuz geçmiş: 〜くなかった"],
+["mean","この まち は にぎやか じゃないです。\nまち = şehir, にぎやか = canlı","kono machi wa nigiyaka ja nai desu.","Bu şehir canlı değil.",["Bu şehir canlı.","Bu şehir canlı mı?","Bu şehir canlı değildi."],"じゃないです = kibar olumsuz"],
+["trans","“Burası park mıydı?”","koko, kōen","ここ は こうえん でしたか。",["ここ は こうえん ですか。","ここ は こうえん じゃないですか。","ここ は こうえん でした。"],"Geçmiş + soru: でしたか"],
+["fill","きのう は さむ___です。\n(Dün soğuktu.)","kinō wa samu___ desu.","かった",["い","いでした","くない"],"さむい: い düşer, かった gelir"],
+["fill","これ は ほん ___ ありません。\n(Bu kitap değil. Resmi)","kore wa hon ___ arimasen.","では",["です","の","か"],"ではありません"],
+["mean","きょう は やすみ ではありません。\nきょう = bugün","kyō wa yasumi dewa arimasen.","Bugün tatil değil.",["Bugün tatil.","Bugün tatil değildi.","Bugün tatil mi?"],"Şimdiki zaman olumsuz"],
+["rule","İsim cümlesinde kibar olumsuz geçmiş hangisi?","","じゃありませんでした",["じゃないでした","ではないでした","じゃありませんだった"],"ありません + でした"],
+["rule","たかい (pahalı) için “pahalı değil” hangisi?","takai","たかくないです",["たかいないです","たかいじゃありません","たかいくないです"],"い düşer, くない gelir"],
+["check","“Dün tatil değildi.” (kibar)","kinō, yasumi","きのう は やすみ じゃありませんでした。",["きのう は やすみ じゃありません。","きのう は やすみ でした。","きのう は やすみ じゃないでした。"],"Kibar olumsuz geçmiş"],
+["trans","“O kişi öğretmen değil.” (samimi)","ano hito, sensei","あの ひと は せんせい じゃない。",["あの ひと は せんせい じゃなかった。","あの ひと は せんせい だ。","あの ひと は せんせい じゃありません。"],"Samimi olumsuz: じゃない"]
+].map(([tp,q,r,ans,wrong,exp])=>({tp,lb:L[tp],q,r,ans,opts:[ans,...wrong],exp}));
 
-function toggleCard(bodyId,toggleId){
-  var b=document.getElementById(bodyId),t=document.getElementById(toggleId);
-  var open=b.style.display!=='none';
-  b.style.display=open?'none':'block';
-  t.textContent=open?'Göster ▼':'Gizle ▲';
-}
-function shuffle(a){return[...a].sort(()=>Math.random()-.5)}
-var tqs=[],ti=0,sc=0,log=[];
-function initTest(){tqs=shuffle(POOL).slice(0,Math.min(POOL.length,30));ti=0;sc=0;log=[];renderQ()}
-function renderQ(){
-  var q=tqs[ti],tot=tqs.length;
-  document.getElementById('prog').style.width=(ti/tot*100)+'%';
-  document.getElementById('scoreDisplay').textContent=sc+' / '+tot;
-  var opts=shuffle(q.opts);window._opts=opts;
-  document.getElementById('tv').innerHTML=
-    '<div class="q-label '+q.lc+'">'+q.lb+' ('+(ti+1)+'/'+tot+')</div>'+
-    '<div class="q-text">'+q.q+'</div>'+
-    '<div class="q-opts">'+
-    opts.map(function(o,i){return'<button class="q-opt" onclick="doAns('+i+')">'+o+'</button>'}).join('')+
-    '</div><div class="q-feedback" id="qfb"></div>'+
-    '<button class="q-next" id="qnext" onclick="nextQ()">'+(ti===tot-1?'Sonuçları Gör →':'Sonraki →')+'</button>';
-}
-function doAns(i){
-  var q=tqs[ti],sel=window._opts[i],ok=sel.trim()===q.ans.trim();
-  if(ok)sc++;
-  log.push({q:q.q,ans:q.ans,sel:sel,ok:ok,lb:q.lb});
-  document.querySelectorAll('.q-opt').forEach(function(b,j){
-    b.disabled=true;
-    if(j===i)b.classList.add(ok?'ok':'ng');
-    if(window._opts[j].trim()===q.ans.trim()&&!ok)b.classList.add('show');
-  });
-  var fb=document.getElementById('qfb');
-  fb.className='q-feedback '+(ok?'ok':'ng');
-  var msg=ok?'✅ Doğru!':'❌ Yanlış — Doğru: '+q.ans;
-  if(q.exp)msg+='\n📌 '+q.exp;
-  fb.textContent=msg;
-  document.getElementById('qnext').style.display='block';
-}
-function nextQ(){ti++;if(ti>=tqs.length){showR();return}renderQ()}
-function showR(){
-  var tot=tqs.length,pct=Math.round(sc/tot*100);
-  var emoji=pct>=90?'🏆':pct>=70?'🎯':pct>=50?'📚':'💪';
-  var lbl=pct>=90?'Mükemmel':pct>=70?'İyi':pct>=50?'Gelişiyor':'Devam Et';
-  document.getElementById('tv').style.display='none';
-  document.getElementById('prog').style.width='100%';
-  var typeMap={};
-  log.forEach(function(l){if(!typeMap[l.lb])typeMap[l.lb]={ok:0,tot:0};typeMap[l.lb].tot++;if(l.ok)typeMap[l.lb].ok++});
-  var tsum=Object.keys(typeMap).map(function(lb){
-    var v=typeMap[lb];
-    return'<div class="ts-row"><span class="ts-lbl">'+lb+'</span><span class="ts-val">'+v.ok+'/'+v.tot+'</span></div>'
-  }).join('');
-  var rep=log.map(function(l,i){
-    return'<div class="d-row"><div class="d-num">'+(i+1)+'</div><div class="d-content">'+
-    '<div class="d-q">'+l.q+'</div>'+
-    (l.ok?'<div class="d-ans d-correct">✓ '+l.ans+'</div>':
-    '<div class="d-ans d-wrong">✗ Verilen: '+l.sel+' → Doğru: '+l.ans+'</div>')+
-    '</div><span class="d-badge '+(l.ok?'ok':'ng')+'">'+(l.ok?'✓':'✗')+'</span></div>';
-  }).join('');
-  document.getElementById('rv').style.display='block';
-  document.getElementById('rv').innerHTML=
-    '<div class="result-wrap"><div class="result-emoji">'+emoji+'</div>'+
-    '<div class="result-score">'+sc+' / '+tot+'</div>'+
-    '<div class="result-label">'+lbl+' · %'+pct+'</div>'+
-    '<div class="result-stats">'+
-    '<div class="rs-box"><div class="rs-val rs-ok">'+sc+'</div><div class="rs-lbl">Doğru</div></div>'+
-    '<div class="rs-box"><div class="rs-val rs-ng">'+(tot-sc)+'</div><div class="rs-lbl">Yanlış</div></div>'+
-    '<div class="rs-box"><div class="rs-val rs-tot">'+tot+'</div><div class="rs-lbl">Toplam</div></div>'+
-    '</div><div class="type-summary">'+tsum+'</div>'+
-    '<div class="result-btns"><button class="r-btn" onclick="restartTest()">Tekrar Dene</button>'+
-    '<a class="r-btn outline" href="../index.html">← Anasayfa</a></div></div>'+
-    '<div class="detail-section"><div class="detail-title">Soru Detayı</div>'+rep+'</div>';
-}
-function restartTest(){
-  document.getElementById('tv').style.display='block';
-  document.getElementById('rv').style.display='none';
-  initTest();
-}
-// ANS-OPTS VALIDATOR
-(function(){
-  var errs=[];
-  POOL.forEach(function(q,i){
-    if(q.opts.indexOf(q.ans)===-1)
-      errs.push('Q#'+(i+1)+': "'+q.ans.substring(0,30)+'" opts içinde yok');
-    if(new Set(q.opts).size!==q.opts.length)
-      errs.push('Q#'+(i+1)+': opts içinde tekrar eden seçenek var');
-  });
-  if(errs.length){
-    console.error('POOL HATALARI:\n'+errs.join('\n'));
-    var el=document.getElementById('tv');
-    if(el)el.innerHTML='<div style="background:#fee;border:1px solid #c00;border-radius:8px;padding:1rem;font-size:13px;color:#800;white-space:pre-wrap">❌ Soru hatası:\n'+errs.join('\n')+'</div>';
-  }
-})();
-initTest();
+/* ===== MOTOR: değiştirme ===== */
+const $=id=>document.getElementById(id);
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
+function block(b){
+  if(b.p)return `<p>${b.p}</p>`;
+  if(b.list)return `<ul class="goals">${b.list.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  if(b.table)return `<div class="scroll"><table><tr>${b.table[0].map(x=>`<th>${x}</th>`).join('')}</tr>${b.table.slice(1).map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  if(b.tip)return `<div class="tip ${b.kind||'info'}">${b.tip}</div>`;
+  if(b.formula)return `<div class="formula">${b.formula.map(r=>`<div><span class="chip">${r[0]}</span>+<span class="chip jp">${r[1]}</span>→<span>${r[2]}</span></div>`).join('')}</div>`;
+  if(b.examples)return b.examples.map(e=>`<div class="ex"><div class="s jp">${e.jp}</div><div class="ro">${e.ro}</div><div>${e.tr}</div><div class="words">${e.words.map(w=>`<span class="chip">${w}</span>`).join('')}</div></div>`).join('');
+  return '';
+}
+function render(){
+  const L=LESSON;
+  document.title=`${L.code} ${L.title} | ${L.level} Gramer`;
+  $('nav').innerHTML=`<a class="pill" href="${L.home}">← Ana Sayfa</a><button class="pill sp" id="theme">☀️ / 🌙</button>`+
+    (L.prev?`<a class="pill" href="${L.prev}">← Önceki</a>`:'')+(L.next?`<a class="pill" href="${L.next}">Sonraki →</a>`:'');
+  $('theme').onclick=()=>{const r=document.documentElement,t=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=t;store('tema',t)};
+  if(store('tema')==='light')document.documentElement.dataset.theme='light';
+  $('hero').style.background=L.gradient;
+  $('hero').innerHTML=`<div class="badge">${L.level} · ${L.code.split('-')[1]} · ${L.category}</div><h1 class="jp">${L.title}</h1><div>${L.romaji}</div><h2>${L.meaning}</h2><div>${L.sub}</div>`;
+  $('lesson').innerHTML=L.sections.map(s=>`<details class="card" ${s.closed?'':'open'}><summary>${s.title}</summary><div class="body">${s.blocks.map(block).join('')}</div></details>`).join('');
+  $('ttitle').textContent=`📝 Test — ${L.title}`;
+}
+
+function validate(){
+  const errs=[];
+  POOL.forEach((q,i)=>{
+    const n=`Soru ${i+1}: `;
+    ['tp','lb','q','ans','opts','exp'].forEach(k=>{if(!q[k])errs.push(n+k+' alanı eksik')});
+    if(!q.opts)return;
+    if(q.opts.length!==4)errs.push(n+'4 seçenek olmalı');
+    if(!q.opts.includes(q.ans))errs.push(n+'doğru cevap seçeneklerde yok');
+    if(new Set(q.opts.map(o=>o.replace(/[\s。]/g,''))).size!==q.opts.length)errs.push(n+'aynı seçenek iki kez var');
+  });
+  return errs;
+}
+
+let T={qs:[],i:0,sc:0,log:[]};
+function menu(){
+  $('prog').style.width='0';$('score').textContent=`${POOL.length} soru`;
+  $('test').innerHTML=`<p>Önce dersi oku, sonra test uzunluğunu seç. Sorular ve seçenekler her seferinde karışır.</p>
+  <button class="go" data-n="10">Kısa test (10 soru)</button><button class="go" data-n="${POOL.length}">Tam test (${POOL.length} soru)</button>`;
+  $('test').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>start(shuffle(POOL).slice(0,+b.dataset.n)));
+}
+function start(qs){T={qs,i:0,sc:0,log:[]};show()}
+function show(){
+  const q=T.qs[T.i],opts=shuffle(q.opts);
+  $('prog').style.width=T.i/T.qs.length*100+'%';
+  $('score').textContent=`Doğru: ${T.sc}`;
+  $('test').innerHTML=`<span class="chip">${q.lb} · ${T.i+1}/${T.qs.length}</span><div class="q">${q.q}</div>
+  ${q.r?`<details><summary class="pill" style="display:inline-block">Okunuşu göster</summary><div class="ro">${q.r}</div></details>`:''}
+  <div class="opts">${opts.map(o=>`<button class="opt">${o}</button>`).join('')}</div>`;
+  const btns=[...$('test').querySelectorAll('.opt')];
+  btns.forEach((b,j)=>b.onclick=()=>{
+    const sel=opts[j],ok=sel===q.ans;
+    if(ok)T.sc++;
+    T.log.push({q,sel,ok});
+    btns.forEach((x,k)=>{x.disabled=true;if(opts[k]===q.ans)x.classList.add('ok')});
+    if(!ok)b.classList.add('no');
+    $('score').textContent=`Doğru: ${T.sc}`;
+    const last=T.i===T.qs.length-1;
+    $('test').insertAdjacentHTML('beforeend',`<div class="fb ${ok?'ok':'no'}" role="status">${ok?'✅ Doğru!':'❌ Yanlış. Doğru cevap: '+q.ans}\n📌 ${q.exp}</div><button class="go" id="next">${last?'Sonuçları gör':'Sonraki'} →</button>`);
+    $('next').onclick=()=>{T.i++;last?result():show()};
+  });
+}
+function result(){
+  const n=T.qs.length,pct=Math.round(T.sc/n*100),wrong=T.log.filter(l=>!l.ok),types={};
+  T.log.forEach(l=>{const t=types[l.q.lb]=types[l.q.lb]||[0,0];t[0]+=l.ok;t[1]++});
+  $('prog').style.width='100%';
+  $('test').innerHTML=`<div class="score">${T.sc} / ${n}</div>
+  <p style="text-align:center">%${pct} · ${pct>=90?'Mükemmel 🏆':pct>=70?'İyi 🎯 Yanlışlarını tekrar et':'Dersi bir daha oku, sonra tekrar dene 📚'}</p>
+  <table>${Object.entries(types).map(([k,v])=>`<tr><td>${k}</td><td>${v[0]}/${v[1]}</td></tr>`).join('')}</table>
+  ${wrong.length?`<button class="go" id="redo">Yalnızca yanlışları çöz (${wrong.length})</button>`:''}
+  <button class="go" id="again">Baştan başla</button>
+  ${wrong.map(l=>`<div class="ex"><div class="q">${l.q.q}</div><div style="color:var(--no)">Senin cevabın: ${l.sel}</div><div style="color:var(--ok)">Doğru: ${l.q.ans}</div><div>📌 ${l.q.exp}</div></div>`).join('')}`;
+  if(wrong.length)$('redo').onclick=()=>start(shuffle(wrong.map(l=>l.q)));
+  $('again').onclick=menu;
+}
+render();
+const errs=validate();
+if(errs.length){console.error(errs.join('\n'));$('test').innerHTML=`<div class="fb no">❌ Soru hatası:\n${errs.join('\n')}</div>`}else menu();
 </script>
 </body>
 </html>
